@@ -1,0 +1,26 @@
+{
+  "classes": [
+    "Normal",
+    "Diabetes",
+    "Glaucoma",
+    "Cataract",
+    "AMD",
+    "Hypertension"
+  ],
+  "codes": [
+    "N",
+    "D",
+    "G",
+    "C",
+    "A",
+    "H"
+  ],
+  "code_to_class": {
+    "N": "Normal",
+    "D": "Diabetes",
+    "G": "Glaucoma",
+    "C": "Cataract",
+    "A": "AMD",
+    "H": "Hypertension"
+  }
+}

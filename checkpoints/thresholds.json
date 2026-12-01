@@ -1,0 +1,8 @@
+{
+  "Normal": 0.55,
+  "Diabetes": 0.77,
+  "Glaucoma": 0.41,
+  "Cataract": 0.79,
+  "AMD": 0.47,
+  "Hypertension": 0.51
+}

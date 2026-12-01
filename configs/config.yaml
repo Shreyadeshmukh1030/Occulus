@@ -1,0 +1,57 @@
+# Occulus (RetinaAware) Training Configuration
+experiment_name: "occulus_convnext_tiny_multilabel"
+seed: 42
+
+data:
+  train_csv: "data/metadata/train.csv"
+  val_csv: "data/metadata/val.csv"
+  test_csv: "data/metadata/test.csv"
+  image_size: 224
+  num_workers: 0
+  target_classes:
+    - "Normal"
+    - "Diabetes"
+    - "Glaucoma"
+    - "Cataract"
+    - "AMD"
+    - "Hypertension"
+  target_codes:
+    - "N"
+    - "D"
+    - "G"
+    - "C"
+    - "A"
+    - "H"
+
+model:
+  architecture: "convnext_tiny"
+  pretrained: true
+  num_classes: 6
+  dropout: 0.2
+
+loss:
+  type: "asymmetric_loss" # "asymmetric_loss" or "bce_with_logits"
+  gamma_neg: 4.0
+  gamma_pos: 1.0
+  clip: 0.05
+  eps: 1e-8
+
+training:
+  batch_size: 16
+  fallback_batch_size: 8
+  mixed_precision: true
+  epochs: 20
+  stage1_epochs: 3
+  early_stopping_patience: 6
+  weight_decay: 0.0001
+  stage1:
+    lr_head: 0.001
+  stage2:
+    lr_backbone: 0.00001
+    lr_head: 0.0002
+
+optimization:
+  threshold_metric: "f1"
+  search_step: 0.02
+  min_threshold: 0.10
+  max_threshold: 0.90
