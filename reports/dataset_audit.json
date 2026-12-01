@@ -1,0 +1,31 @@
+{
+  "total_raw_images": 6392,
+  "categories_present": [
+    "ageDegeneration",
+    "cataract",
+    "diabetes",
+    "glaucoma",
+    "hypertension",
+    "myopia",
+    "normal",
+    "others"
+  ],
+  "unique_sha256_hashes": 6392,
+  "cross_category_duplicates": 0,
+  "total_curated_samples": 1328,
+  "splits": {
+    "train": 929,
+    "val": 199,
+    "test": 200
+  },
+  "patient_leakage_prevented": true,
+  "normal_exclusivity_verified": true,
+  "label_counts": {
+    "N": 300,
+    "D": 300,
+    "G": 200,
+    "C": 200,
+    "A": 200,
+    "H": 128
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Normal": {
+    "max_f1_threshold": 0.58,
+    "max_f1": 0.5932,
+    "screening_threshold": 0.58
+  },
+  "Diabetes": {
+    "max_f1_threshold": 0.62,
+    "max_f1": 0.5437,
+    "screening_threshold": 0.62
+  },
+  "Glaucoma": {
+    "max_f1_threshold": 0.54,
+    "max_f1": 0.7812,
+    "screening_threshold": 0.54
+  },
+  "Cataract": {
+    "max_f1_threshold": 0.58,
+    "max_f1": 0.9062,
+    "screening_threshold": 0.58
+  },
+  "AMD": {
+    "max_f1_threshold": 0.74,
+    "max_f1": 0.6415,
+    "screening_threshold": 0.74
+  },
+  "Hypertension": {
+    "max_f1_threshold": 0.6,
+    "max_f1": 0.4615,
+    "screening_threshold": 0.6
+  }
+}

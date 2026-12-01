@@ -1,0 +1,79 @@
+{
+  "project": "Occulus (RetinaAware)",
+  "task": "Multi-Label Retinal Disease Screening",
+  "dataset_version": "ODIR-5K Curated Multi-Label Subset (v1.0)",
+  "total_curated_samples": 1328,
+  "splits": {
+    "train": 929,
+    "val": 199,
+    "test": 200
+  },
+  "patient_leakage_prevented": true,
+  "preprocessing": {
+    "image_size": [224, 224],
+    "channels": 3,
+    "border_removal": true,
+    "retinal_field_preservation": true,
+    "normalization": {
+      "mean": [0.485, 0.456, 0.406],
+      "std": [0.229, 0.224, 0.225]
+    }
+  },
+  "augmentation": {
+    "horizontal_flip": true,
+    "rotation_range_deg": [-10, 10],
+    "scale_range": [0.92, 1.08],
+    "color_jitter": {
+      "brightness": 0.1,
+      "contrast": 0.1,
+      "saturation": 0.08
+    }
+  },
+  "model": {
+    "architecture": "ConvNeXt-Tiny",
+    "pretrained_weights": "ImageNet-1K",
+    "num_outputs": 6,
+    "activation": "Sigmoid (independent multi-label logits)"
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "weight_decay": 0.0001,
+    "stage1_epochs": 3,
+    "stage1_head_lr": 0.001,
+    "stage2_epochs": 17,
+    "stage2_head_lr": 0.0002,
+    "stage2_backbone_lr": 0.00001,
+    "lr_scheduler": "CosineAnnealingLR"
+  },
+  "loss": {
+    "name": "Asymmetric Loss (ASL)",
+    "gamma_neg": 4.0,
+    "gamma_pos": 1.0,
+    "clip": 0.05
+  },
+  "environment": {
+    "random_seed": 42,
+    "training_date": "2026-09-30",
+    "pytorch_version": "2.7.1+cu118",
+    "cuda_version": "11.8",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "mixed_precision": true
+  },
+  "best_validation_epoch": 19,
+  "best_validation_macro_f1": 0.5775,
+  "locked_decision_thresholds": {
+    "Normal": 0.58,
+    "Diabetes": 0.62,
+    "Glaucoma": 0.54,
+    "Cataract": 0.58,
+    "AMD": 0.74,
+    "Hypertension": 0.60
+  },
+  "held_out_test_metrics": {
+    "macro_f1": 0.5976,
+    "macro_roc_auc": 0.8822,
+    "macro_pr_auc": 0.6808,
+    "micro_f1": 0.5846,
+    "micro_roc_auc": 0.8884
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "class": "Normal",
+    "image_id": "N_0195",
+    "prob": 0.8789091110229492,
+    "threshold": 0.54,
+    "prediction": "Detected",
+    "panel": "explainability/gradcam\\normal_gradcam_panel.png"
+  },
+  {
+    "class": "Diabetes",
+    "image_id": "D_0262",
+    "prob": 0.9426175355911255,
+    "threshold": 0.62,
+    "prediction": "Detected",
+    "panel": "explainability/gradcam\\diabetes_gradcam_panel.png"
+  },
+  {
+    "class": "Glaucoma",
+    "image_id": "G_0115",
+    "prob": 0.9812917709350586,
+    "threshold": 0.6,
+    "prediction": "Detected",
+    "panel": "explainability/gradcam\\glaucoma_gradcam_panel.png"
+  },
+  {
+    "class": "Cataract",
+    "image_id": "C_0228",
+    "prob": 0.995465099811554,
+    "threshold": 0.64,
+    "prediction": "Detected",
+    "panel": "explainability/gradcam\\cataract_gradcam_panel.png"
+  },
+  {
+    "class": "AMD",
+    "image_id": "A_0137",
+    "prob": 0.9877423048019409,
+    "threshold": 0.72,
+    "prediction": "Detected",
+    "panel": "explainability/gradcam\\amd_gradcam_panel.png"
+  },
+  {
+    "class": "Hypertension",
+    "image_id": "H_0042",
+    "prob": 0.8750709891319275,
+    "threshold": 0.64,
+    "prediction": "Detected",
+    "panel": "explainability/gradcam\\hypertension_gradcam_panel.png"
+  }
+]

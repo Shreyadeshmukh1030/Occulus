@@ -1,0 +1,170 @@
+Disease,Error_Type,Rank,Image_ID,Image_Path,Ground_Truth,Predicted_Prob,Threshold,Category,Clinical_Notes
+Normal,False Positive,1,V2_A_0246,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image80.png,['A'],0.9595,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,2,V2_G_0002,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image1.png,['G'],0.9512,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,3,V2_D_0873,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image336.png,['D'],0.9455,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,4,V2_D_0532,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1476.png,['D'],0.9315,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,5,V2_G_0199,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image277.png,['G'],0.9311,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,6,V2_D_1331,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image749.png,['D'],0.9176,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,7,V2_G_0263,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image8.png,['G'],0.9078,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,8,V2_D_1456,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image861.png,['D'],0.904,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,9,V2_D_0093,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1080.png,['D'],0.9029,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,10,V2_D_1532,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image93.png,['D'],0.9022,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,11,V2_A_0050,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image142.png,['A'],0.8989,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,12,V2_D_0425,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image138.png,['D'],0.8977,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,13,V2_D_0806,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image276.png,['D'],0.8974,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,14,V2_C_0006,C:/Users/HP/Desktop/VisionCare/datasets/cataract/image102.png,['C'],0.896,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,15,V2_D_0812,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image281.png,['D'],0.8938,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,16,V2_G_0143,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image226.png,['G'],0.8932,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,17,V2_D_0008,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1003.png,['D'],0.8921,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,18,V2_D_1515,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image914.png,['D'],0.889,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,19,V2_D_1327,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image745.png,['D'],0.8889,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Positive,20,V2_D_0337,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image130.png,['D'],0.8833,0.62,F. Multi-label conflict,Model predicted Normal despite co-existing disease ground truth
+Normal,False Negative,1,V2_N_2451,C:/Users/HP/Desktop/VisionCare/datasets/normal/image618.png,['N'],0.2952,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Normal,False Negative,2,V2_N_1987,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2786.png,['N'],0.347,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Normal,False Negative,3,V2_N_0604,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1540.png,['N'],0.3626,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Normal,False Negative,4,V2_N_1867,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2678.png,['N'],0.4108,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Normal,False Negative,5,V2_N_1573,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2412.png,['N'],0.476,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,6,V2_N_1586,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2424.png,['N'],0.477,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,7,V2_N_2788,C:/Users/HP/Desktop/VisionCare/datasets/normal/image921.png,['N'],0.4977,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,8,V2_N_1237,C:/Users/HP/Desktop/VisionCare/datasets/normal/image211.png,['N'],0.5096,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,9,V2_N_0947,C:/Users/HP/Desktop/VisionCare/datasets/normal/image185.png,['N'],0.5126,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,10,V2_N_0441,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1394.png,['N'],0.5288,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,11,V2_N_2595,C:/Users/HP/Desktop/VisionCare/datasets/normal/image748.png,['N'],0.5434,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,12,V2_N_0420,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1375.png,['N'],0.5522,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,13,V2_N_2394,C:/Users/HP/Desktop/VisionCare/datasets/normal/image567.png,['N'],0.5637,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,14,V2_N_1897,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2704.png,['N'],0.5687,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,15,V2_N_1973,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2773.png,['N'],0.5715,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,16,V2_N_2623,C:/Users/HP/Desktop/VisionCare/datasets/normal/image773.png,['N'],0.5785,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,17,V2_N_0867,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1778.png,['N'],0.5821,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,18,V2_N_1830,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2644.png,['N'],0.5881,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,19,V2_N_0383,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1341.png,['N'],0.6044,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Normal,False Negative,20,V2_N_1732,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2556.png,['N'],0.6083,0.62,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Diabetes,False Positive,1,V2_G_0035,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image129.png,['G'],0.9683,0.62,C. Potentially incorrect or incomplete label,Extremely high disease probability in unannotated case; possible missing label in ODIR
+Diabetes,False Positive,2,V2_A_0243,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image78.png,['A'],0.9678,0.62,C. Potentially incorrect or incomplete label,Extremely high disease probability in unannotated case; possible missing label in ODIR
+Diabetes,False Positive,3,V2_G_0032,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image126.png,['G'],0.9646,0.62,C. Potentially incorrect or incomplete label,Extremely high disease probability in unannotated case; possible missing label in ODIR
+Diabetes,False Positive,4,V2_N_2451,C:/Users/HP/Desktop/VisionCare/datasets/normal/image618.png,['N'],0.9201,0.62,C. Potentially incorrect or incomplete label,Extremely high disease probability in unannotated case; possible missing label in ODIR
+Diabetes,False Positive,5,V2_H_0053,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image30.png,['H'],0.883,0.62,C. Potentially incorrect or incomplete label,Extremely high disease probability in unannotated case; possible missing label in ODIR
+Diabetes,False Positive,6,V2_H_0013,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image109.png,['H'],0.8477,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,7,V2_N_1987,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2786.png,['N'],0.8459,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,8,V2_N_1573,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2412.png,['N'],0.8331,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,9,V2_N_1873,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2683.png,['N'],0.8256,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,10,V2_G_0201,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image279.png,['G'],0.8225,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,11,V2_A_0090,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image179.png,['A'],0.8176,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,12,V2_N_1586,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2424.png,['N'],0.815,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,13,V2_A_0164,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image245.png,['A'],0.8072,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,14,V2_N_2595,C:/Users/HP/Desktop/VisionCare/datasets/normal/image748.png,['N'],0.8003,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,15,V2_N_1440,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2293.png,['N'],0.794,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,16,V2_G_0258,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image75.png,['G'],0.7862,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,17,V2_N_2371,C:/Users/HP/Desktop/VisionCare/datasets/normal/image546.png,['N'],0.7837,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,18,V2_N_2121,C:/Users/HP/Desktop/VisionCare/datasets/normal/image320.png,['N'],0.7828,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,19,V2_H_0032,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image126.png,['H'],0.7823,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Positive,20,V2_N_2047,C:/Users/HP/Desktop/VisionCare/datasets/normal/image284.png,['N'],0.7733,0.62,A. Model error,High-confidence model false alarm
+Diabetes,False Negative,1,V2_D_0794,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image265.png,['D'],0.1673,0.62,C. Potentially incorrect or subtle label,Very low probability despite positive label; likely subtle focal lesion or label noise
+Diabetes,False Negative,2,V2_D_0920,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image379.png,['D'],0.2462,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,3,V2_D_0229,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1202.png,['D'],0.2962,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,4,V2_D_0873,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image336.png,['D'],0.2964,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,5,V2_D_0806,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image276.png,['D'],0.3296,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,6,V2_D_1271,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image695.png,['D'],0.3541,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,7,V2_D_0425,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image138.png,['D'],0.3581,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,8,V2_D_1327,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image745.png,['D'],0.3626,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,9,V2_D_1532,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image93.png,['D'],0.3652,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,10,V2_D_0763,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image237.png,['D'],0.3796,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,11,V2_D_0337,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image130.png,['D'],0.3845,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,12,V2_D_1381,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image794.png,['D'],0.4009,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,13,V2_D_0843,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image309.png,['D'],0.4034,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,14,V2_D_0194,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1171.png,['D'],0.4102,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,15,V2_D_0138,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1120.png,['D'],0.4127,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,16,V2_D_0093,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1080.png,['D'],0.4134,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,17,V2_D_0911,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image370.png,['D'],0.4179,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,18,V2_D_0797,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image268.png,['D'],0.4195,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,19,V2_D_1545,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image941.png,['D'],0.4294,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Diabetes,False Negative,20,V2_D_0053,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1044.png,['D'],0.4313,0.62,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Positive,1,V2_N_1684,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2512.png,['N'],0.8667,0.64,C. Potentially incorrect or incomplete label,Extremely high disease probability in unannotated case; possible missing label in ODIR
+Glaucoma,False Positive,2,V2_N_0383,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1341.png,['N'],0.8024,0.64,A. Model error,High-confidence model false alarm
+Glaucoma,False Positive,3,V2_N_2623,C:/Users/HP/Desktop/VisionCare/datasets/normal/image773.png,['N'],0.7899,0.64,A. Model error,High-confidence model false alarm
+Glaucoma,False Positive,4,V2_N_0821,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1736.png,['N'],0.7839,0.64,A. Model error,High-confidence model false alarm
+Glaucoma,False Positive,5,V2_N_0910,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1816.png,['N'],0.7534,0.64,A. Model error,High-confidence model false alarm
+Glaucoma,False Positive,6,V2_N_1656,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2488.png,['N'],0.7051,0.64,A. Model error,High-confidence model false alarm
+Glaucoma,False Positive,7,V2_N_1516,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2361.png,['N'],0.6796,0.64,A. Model error,High-confidence model false alarm
+Glaucoma,False Positive,8,V2_N_2647,C:/Users/HP/Desktop/VisionCare/datasets/normal/image795.png,['N'],0.6771,0.64,A. Model error,High-confidence model false alarm
+Glaucoma,False Positive,9,V2_A_0081,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image170.png,['A'],0.676,0.64,A. Model error,High-confidence model false alarm
+Glaucoma,False Negative,1,V2_G_0258,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image75.png,['G'],0.0864,0.64,C. Potentially incorrect or subtle label,Very low probability despite positive label; likely subtle focal lesion or label noise
+Glaucoma,False Negative,2,V2_G_0199,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image277.png,['G'],0.158,0.64,C. Potentially incorrect or subtle label,Very low probability despite positive label; likely subtle focal lesion or label noise
+Glaucoma,False Negative,3,V2_G_0035,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image129.png,['G'],0.2025,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,4,V2_G_0002,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image1.png,['G'],0.2572,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,5,V2_G_0150,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image232.png,['G'],0.2738,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,6,V2_G_0042,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image135.png,['G'],0.2789,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,7,V2_G_0263,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image8.png,['G'],0.3002,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,8,V2_G_0203,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image280.png,['G'],0.3197,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,9,V2_G_0085,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image174.png,['G'],0.35,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,10,V2_G_0282,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image97.png,['G'],0.3644,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,11,V2_G_0169,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image25.png,['G'],0.3706,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,12,V2_G_0078,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image168.png,['G'],0.4085,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,13,V2_G_0163,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image244.png,['G'],0.412,0.64,A. Model error,Sub-threshold detection of genuine disease pattern
+Glaucoma,False Negative,14,V2_G_0273,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image89.png,['G'],0.4506,0.64,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Glaucoma,False Negative,15,V2_G_0046,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image139.png,['G'],0.454,0.64,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Glaucoma,False Negative,16,V2_G_0153,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image235.png,['G'],0.4601,0.64,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Glaucoma,False Negative,17,V2_G_0143,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image226.png,['G'],0.4748,0.64,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Glaucoma,False Negative,18,V2_G_0077,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image167.png,['G'],0.5142,0.64,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Glaucoma,False Negative,19,V2_G_0237,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image56.png,['G'],0.5298,0.64,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Glaucoma,False Negative,20,V2_G_0024,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image119.png,['G'],0.5503,0.64,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Cataract,False Negative,1,V2_C_0004,C:/Users/HP/Desktop/VisionCare/datasets/cataract/image100.png,['C'],0.1613,0.76,C. Potentially incorrect or subtle label,Very low probability despite positive label; likely subtle focal lesion or label noise
+Cataract,False Negative,2,V2_C_0006,C:/Users/HP/Desktop/VisionCare/datasets/cataract/image102.png,['C'],0.2087,0.76,A. Model error,Sub-threshold detection of genuine disease pattern
+Cataract,False Negative,3,V2_C_0048,C:/Users/HP/Desktop/VisionCare/datasets/cataract/image140.png,['C'],0.3391,0.76,A. Model error,Sub-threshold detection of genuine disease pattern
+Cataract,False Negative,4,V2_C_0095,C:/Users/HP/Desktop/VisionCare/datasets/cataract/image183.png,['C'],0.4407,0.76,A. Model error,Sub-threshold detection of genuine disease pattern
+Cataract,False Negative,5,V2_C_0025,C:/Users/HP/Desktop/VisionCare/datasets/cataract/image12.png,['C'],0.5025,0.76,A. Model error,Sub-threshold detection of genuine disease pattern
+Cataract,False Negative,6,V2_C_0197,C:/Users/HP/Desktop/VisionCare/datasets/cataract/image275.png,['C'],0.605,0.76,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Cataract,False Negative,7,V2_C_0276,C:/Users/HP/Desktop/VisionCare/datasets/cataract/image83.png,['C'],0.6419,0.76,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+AMD,False Positive,1,V2_N_0441,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1394.png,['N'],0.9467,0.5,C. Potentially incorrect or incomplete label,Extremely high disease probability in unannotated case; possible missing label in ODIR
+AMD,False Positive,2,V2_N_1867,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2678.png,['N'],0.9215,0.5,C. Potentially incorrect or incomplete label,Extremely high disease probability in unannotated case; possible missing label in ODIR
+AMD,False Positive,3,V2_G_0203,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image280.png,['G'],0.9125,0.5,C. Potentially incorrect or incomplete label,Extremely high disease probability in unannotated case; possible missing label in ODIR
+AMD,False Positive,4,V2_N_0604,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1540.png,['N'],0.837,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,5,V2_N_1144,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2026.png,['N'],0.7923,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,6,V2_D_0194,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1171.png,['D'],0.7827,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,7,V2_N_0990,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1889.png,['N'],0.7641,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,8,V2_D_1236,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image663.png,['D'],0.764,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,9,V2_N_0059,C:/Users/HP/Desktop/VisionCare/datasets/normal/image105.png,['N'],0.7639,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,10,V2_D_0111,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1097.png,['D'],0.7614,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,11,V2_N_0980,C:/Users/HP/Desktop/VisionCare/datasets/normal/image188.png,['N'],0.7426,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,12,V2_D_0920,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image379.png,['D'],0.74,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,13,V2_G_0258,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image75.png,['G'],0.7396,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,14,V2_D_0616,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1551.png,['D'],0.7146,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,15,V2_N_2394,C:/Users/HP/Desktop/VisionCare/datasets/normal/image567.png,['N'],0.7036,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,16,V2_N_1237,C:/Users/HP/Desktop/VisionCare/datasets/normal/image211.png,['N'],0.699,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,17,V2_D_1342,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image759.png,['D'],0.6807,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,18,V2_N_1430,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2284.png,['N'],0.669,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,19,V2_H_0010,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image106.png,['H'],0.6541,0.5,A. Model error,High-confidence model false alarm
+AMD,False Positive,20,V2_D_0993,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image444.png,['D'],0.6529,0.5,A. Model error,High-confidence model false alarm
+AMD,False Negative,1,V2_A_0246,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image80.png,['A'],0.1132,0.5,C. Potentially incorrect or subtle label,Very low probability despite positive label; likely subtle focal lesion or label noise
+AMD,False Negative,2,V2_A_0243,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image78.png,['A'],0.1996,0.5,C. Potentially incorrect or subtle label,Very low probability despite positive label; likely subtle focal lesion or label noise
+AMD,False Negative,3,V2_A_0226,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image62.png,['A'],0.2756,0.5,A. Model error,Sub-threshold detection of genuine disease pattern
+AMD,False Negative,4,V2_A_0164,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image245.png,['A'],0.3869,0.5,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+AMD,False Negative,5,V2_A_0014,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image11.png,['A'],0.4346,0.5,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+AMD,False Negative,6,V2_A_0254,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image88.png,['A'],0.4446,0.5,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+AMD,False Negative,7,V2_A_0251,C:/Users/HP/Desktop/VisionCare/datasets/ageDegeneration/image85.png,['A'],0.4994,0.5,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Hypertension,False Positive,1,V2_D_1575,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image969.png,['D'],0.7275,0.54,F. Multi-label conflict,Arteriosclerotic changes and diabetic microangiopathy share arteriolar narrowing patterns
+Hypertension,False Positive,2,V2_D_0259,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image123.png,['D'],0.7205,0.54,F. Multi-label conflict,Arteriosclerotic changes and diabetic microangiopathy share arteriolar narrowing patterns
+Hypertension,False Positive,3,V2_D_0604,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1540.png,['D'],0.6868,0.54,F. Multi-label conflict,Arteriosclerotic changes and diabetic microangiopathy share arteriolar narrowing patterns
+Hypertension,False Positive,4,V2_N_1830,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2644.png,['N'],0.6214,0.54,A. Model error,High-confidence model false alarm
+Hypertension,False Positive,5,V2_N_2504,C:/Users/HP/Desktop/VisionCare/datasets/normal/image666.png,['N'],0.6078,0.54,A. Model error,High-confidence model false alarm
+Hypertension,False Positive,6,V2_N_0223,C:/Users/HP/Desktop/VisionCare/datasets/normal/image1198.png,['N'],0.5993,0.54,A. Model error,High-confidence model false alarm
+Hypertension,False Positive,7,V2_N_1897,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2704.png,['N'],0.5943,0.54,A. Model error,High-confidence model false alarm
+Hypertension,False Positive,8,V2_D_0845,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image310.png,['D'],0.5939,0.54,F. Multi-label conflict,Arteriosclerotic changes and diabetic microangiopathy share arteriolar narrowing patterns
+Hypertension,False Positive,9,V2_D_0013,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image1008.png,['D'],0.5852,0.54,F. Multi-label conflict,Arteriosclerotic changes and diabetic microangiopathy share arteriolar narrowing patterns
+Hypertension,False Positive,10,V2_G_0258,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image75.png,['G'],0.5507,0.54,A. Model error,High-confidence model false alarm
+Hypertension,False Positive,11,V2_G_0067,C:/Users/HP/Desktop/VisionCare/datasets/glaucoma/image158.png,['G'],0.5488,0.54,A. Model error,High-confidence model false alarm
+Hypertension,False Positive,12,V2_N_2842,C:/Users/HP/Desktop/VisionCare/datasets/normal/image970.png,['N'],0.5433,0.54,A. Model error,High-confidence model false alarm
+Hypertension,False Positive,13,V2_N_1987,C:/Users/HP/Desktop/VisionCare/datasets/normal/image2786.png,['N'],0.5423,0.54,A. Model error,High-confidence model false alarm
+Hypertension,False Positive,14,V2_D_1231,C:/Users/HP/Desktop/VisionCare/datasets/diabetes/image659.png,['D'],0.54,0.54,F. Multi-label conflict,Arteriosclerotic changes and diabetic microangiopathy share arteriolar narrowing patterns
+Hypertension,False Negative,1,V2_H_0032,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image126.png,['H'],0.0724,0.54,C. Potentially incorrect or subtle label,Very low probability despite positive label; likely subtle focal lesion or label noise
+Hypertension,False Negative,2,V2_H_0045,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image23.png,['H'],0.1742,0.54,C. Potentially incorrect or subtle label,Very low probability despite positive label; likely subtle focal lesion or label noise
+Hypertension,False Negative,3,V2_H_0108,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image80.png,['H'],0.1976,0.54,C. Potentially incorrect or subtle label,Very low probability despite positive label; likely subtle focal lesion or label noise
+Hypertension,False Negative,4,V2_H_0065,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image41.png,['H'],0.2569,0.54,A. Model error,Sub-threshold detection of genuine disease pattern
+Hypertension,False Negative,5,V2_H_0097,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image70.png,['H'],0.2988,0.54,A. Model error,Sub-threshold detection of genuine disease pattern
+Hypertension,False Negative,6,V2_H_0039,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image18.png,['H'],0.3257,0.54,A. Model error,Sub-threshold detection of genuine disease pattern
+Hypertension,False Negative,7,V2_H_0087,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image61.png,['H'],0.3394,0.54,A. Model error,Sub-threshold detection of genuine disease pattern
+Hypertension,False Negative,8,V2_H_0090,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image64.png,['H'],0.3494,0.54,A. Model error,Sub-threshold detection of genuine disease pattern
+Hypertension,False Negative,9,V2_H_0010,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image106.png,['H'],0.3702,0.54,A. Model error,Sub-threshold detection of genuine disease pattern
+Hypertension,False Negative,10,V2_H_0091,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image65.png,['H'],0.4143,0.54,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Hypertension,False Negative,11,V2_H_0082,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image57.png,['H'],0.4502,0.54,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
+Hypertension,False Negative,12,V2_H_0058,C:/Users/HP/Desktop/VisionCare/datasets/hypertension/image35.png,['H'],0.4662,0.54,B. Ambiguous retinal appearance / Boundary case,Probability is close to threshold; conservative decision boundary missed it
