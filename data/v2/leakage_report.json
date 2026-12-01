@@ -1,0 +1,23 @@
+{
+  "total_valid_images": 5452,
+  "total_unique_patients": 5452,
+  "train_images": 3817,
+  "val_images": 818,
+  "test_images": 817,
+  "train_patients": 3817,
+  "val_patients": 818,
+  "test_patients": 817,
+  "cross_split_patient_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0,
+    "total_violations": 0
+  },
+  "cross_split_exact_duplicate_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0,
+    "total_violations": 0
+  },
+  "leakage_prevented": true
+}

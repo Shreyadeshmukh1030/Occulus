@@ -1,0 +1,9 @@
+{
+  "total_source_images": 6392,
+  "valid_images": 5452,
+  "excluded_images": 940,
+  "corrupted_images": 0,
+  "valid_quality_flag": 6386,
+  "review_quality_flag": 6,
+  "exclude_quality_flag": 0
+}
