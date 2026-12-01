@@ -1,0 +1,23 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Environment & local secrets
+.env
+.env.*
+*.log
+
+# Large model weights & experiment checkpoints (exceed GitHub 100 MB limit)
+*.pth
+*.pt
+*.onnx
+*.safetensors
+experiments/
+
+# Runtime generated screening artifacts & archives
+outputs/screenings/
+*.zip
+
