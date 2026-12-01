@@ -46,6 +46,17 @@ class GradCAMViewer {
     this.render();
   }
 
+  setRealHeatmap(diseaseCode, heatmapSrc) {
+    const hmImg = new Image();
+    hmImg.crossOrigin = "anonymous";
+    hmImg.onload = () => {
+      this.heatmaps[diseaseCode] = hmImg;
+      this.currentDisease = diseaseCode;
+      this.render();
+    };
+    hmImg.src = heatmapSrc;
+  }
+
   // Generate realistic Gaussian attention hotspots targeted to anatomical disease locations
   generateHeatmaps() {
     const w = this.canvas.width;

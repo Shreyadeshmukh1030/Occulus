@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Occulus — Intelligent Retinal Screening & Analysis Platform</title>
   <meta name="description" content="AI-assisted multi-label retinal fundus screening platform with explainable results for ophthalmologists.">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   
   <!-- Master Stylesheets -->
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/views.css">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/main.css?v=20261017_css_fix">
+  <link rel="stylesheet" href="css/components.css?v=20261017_css_fix">
+  <link rel="stylesheet" href="css/views.css?v=20261017_css_fix">
+  <link rel="stylesheet" href="css/eye_explorer.css?v=20261017_css_fix">
+  <link rel="stylesheet" href="css/clinical_redesign.css?v=20261029_redesign">
 </head>
 <body>
 
@@ -20,22 +26,23 @@
     <!-- Navbar -->
     <nav class="landing-nav">
       <a href="#landing" class="landing-brand">
-        <div class="brand-eye-logo">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <circle cx="12" cy="12" r="3.2"/>
-            <path d="M2 12c2.5-5.5 6.5-8.5 10-8.5s7.5 3 10 8.5c-2.5 5.5-6.5 8.5-10 8.5s-7.5-3-10-8.5z"/>
-          </svg>
-        </div>
-        <div class="landing-brand-text">Occulus</div>
+        <img src="assets/occulus_navbar_logo.png" alt="OCCULUS AI Retinal Screening" class="landing-brand-logo-img">
       </a>
-      <ul class="landing-nav-links">
-        <li><a href="#landing" class="active">Home</a></li>
-        <li><a href="#landing-workflow">About</a></li>
-        <li><a href="#eye-explorer">Eye Explorer</a></li>
-        <li><a href="#login">Login</a></li>
-      </ul>
-      <div>
-        <a href="#new-screening" class="btn-pill-primary">Get Started</a>
+      <!-- From Uiverse.io - Sliding Pill Radio Navbar -->
+      <div class="pill-radio-container">
+        <input checked="" name="landing_nav" id="pill-home" type="radio" onchange="window.location.hash='#landing'" />
+        <label for="pill-home">Home</label>
+        <input name="landing_nav" id="pill-pillars" type="radio" onchange="window.location.hash='#landing-fanned-showcase'" />
+        <label for="pill-pillars">Pillars</label>
+        <input name="landing_nav" id="pill-workflow" type="radio" onchange="window.location.hash='#landing-workflow'" />
+        <label for="pill-workflow">Workflow</label>
+        <input name="landing_nav" id="pill-explorer" type="radio" onchange="window.location.hash='#eye-explorer'" />
+        <label for="pill-explorer">Eye Explorer</label>
+        <div class="pill-indicator"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="#login" onclick="AppRouter.switchAuthTab('login')" class="btn-pill-outline" style="padding: 0.5rem 1.15rem; font-size: 0.85rem;">Sign In</a>
+        <a href="#login" onclick="AppRouter.switchAuthTab('register')" class="uiverse-pop-btn button" style="padding: 0.45em 1.4em; font-size: 0.84rem; border-width: 4px; box-shadow: 0px 5px var(--color-600); text-decoration: none;">Register Clinician</a>
       </div>
     </nav>
 
@@ -51,64 +58,275 @@
           <p class="occulus-hero-desc">
             AI-assisted multi-label screening of fundus images with explainable results for ophthalmologists.
           </p>
-          <div class="occulus-hero-cta">
-            <a href="#new-screening" class="btn-pill-primary">Start Screening &rarr;</a>
-            <a href="#landing-workflow" class="btn-pill-outline">Explore Occulus</a>
+          <div class="occulus-hero-cta" style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <a href="#new-screening" class="uiverse-3d-btn" style="padding: 0.75rem 1.8rem; font-size: 1rem;">Start Screening &rarr;</a>
+            <a href="#landing-workflow" class="uiverse-3d-btn" style="background-color: var(--color-700) !important; border-bottom: 4px solid var(--color-900) !important; padding: 0.75rem 1.8rem; font-size: 1rem;">Explore Occulus</a>
           </div>
         </div>
         <div>
-          <!-- Right side background displays the high-res eye with cyan HUD scan reticle -->
+          <!-- Right side background displays the high-resolution fundus eye with cyan HUD scan reticle -->
         </div>
       </div>
     </header>
 
-    <!-- 4 Floating Feature Cards -->
+    <!-- 4 Floating Feature Cards (From Uiverse.io - Expanding Corner Reveal) -->
     <div class="feature-cards-row">
-      <div class="occulus-feature-card">
-        <div class="feature-icon-circle">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"/>
-            <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"/>
-          </svg>
-        </div>
-        <div class="occulus-feature-title">AI-Assisted Screening</div>
-        <div class="occulus-feature-desc">Analyze retinal fundus images with advanced deep learning.</div>
+      <div class="card corner-reveal-wrap">
+        <a class="card1 occulus-feature-card" href="#new-screening">
+          <div class="feature-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04z"/>
+              <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04z"/>
+            </svg>
+          </div>
+          <p class="occulus-feature-title">AI-Assisted Screening</p>
+          <p class="occulus-feature-desc small">Analyze retinal fundus images with advanced deep learning.</p>
+          <div class="go-corner">
+            <div class="go-arrow">→</div>
+          </div>
+        </a>
       </div>
 
-      <div class="occulus-feature-card">
-        <div class="feature-icon-circle">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-        </div>
-        <div class="occulus-feature-title">Explainable AI</div>
-        <div class="occulus-feature-desc">Understand regions influencing predictions with Grad-CAM.</div>
+      <div class="card corner-reveal-wrap">
+        <a class="card1 occulus-feature-card" href="#new-screening">
+          <div class="feature-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <p class="occulus-feature-title">Explainable AI</p>
+          <p class="occulus-feature-desc small">Understand regions influencing predictions with Grad-CAM.</p>
+          <div class="go-corner">
+            <div class="go-arrow">→</div>
+          </div>
+        </a>
       </div>
 
-      <div class="occulus-feature-card">
-        <div class="feature-icon-circle">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <polyline points="9 12 11 14 15 10"/>
-          </svg>
-        </div>
-        <div class="occulus-feature-title">Quality-Aware Analysis</div>
-        <div class="occulus-feature-desc">Identify images unsuitable for analysis.</div>
+      <div class="card corner-reveal-wrap">
+        <a class="card1 occulus-feature-card" href="#model-performance">
+          <div class="feature-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <p class="occulus-feature-title">Quality-Aware Analysis</p>
+          <p class="occulus-feature-desc small">Identify images unsuitable for analysis.</p>
+          <div class="go-corner">
+            <div class="go-arrow">→</div>
+          </div>
+        </a>
       </div>
 
-      <div class="occulus-feature-card">
-        <div class="feature-icon-circle">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-            <line x1="3" y1="9" x2="21" y2="9"/>
-            <line x1="9" y1="21" x2="9" y2="9"/>
-          </svg>
-        </div>
-        <div class="occulus-feature-title">Screening History</div>
-        <div class="occulus-feature-desc">Track previous screening results and monitor changes.</div>
+      <div class="card corner-reveal-wrap">
+        <a class="card1 occulus-feature-card" href="#doctor-dashboard">
+          <div class="feature-icon-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+          </div>
+          <p class="occulus-feature-title">Screening History</p>
+          <p class="occulus-feature-desc small">Track previous screening results and monitor changes.</p>
+          <div class="go-corner">
+            <div class="go-arrow">→</div>
+          </div>
+        </a>
       </div>
     </div>
+
+    <!-- Dedicated 3D Holographic Eye Globe Showcase Section (Separate from Hero Image) -->
+    <section id="landing-3d-showcase" class="occulus-section" style="background: radial-gradient(circle at 75% 50%, rgba(97, 84, 217, 0.15) 0%, transparent 60%), #080F1E; border-top: 1px solid rgba(56, 189, 248, 0.2); border-bottom: 1px solid rgba(56, 189, 248, 0.2); padding: 4.5rem 2rem; position: relative; overflow: hidden;">
+      <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem; align-items: center;">
+        <div>
+          <span class="hero-badge-tag" style="background: rgba(0, 229, 211, 0.15); color: #00E5D3; border: 1px solid rgba(0, 229, 211, 0.35);">
+            REAL-TIME WEBGL RENDERING
+          </span>
+          <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.35rem; font-weight: 800; color: #FFFFFF; line-height: 1.2; margin-top: 0.75rem; margin-bottom: 1rem;">
+            Interactive 3D <span style="background: linear-gradient(135deg, #00E5D3, #A69FEA); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Holographic Eye</span>
+          </h2>
+          <p style="color: #94A3B8; font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.75rem;">
+            Inspect the human visual apparatus in true 3D. Click and drag to rotate the cornea, iris, sapphire pupil, and posterior optic pathway with dynamic laser scanning reticles and spatial anatomical callouts.
+          </p>
+          
+          <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem; color: #E2E8F0; font-size: 0.95rem;">
+              <span style="color: #00E5D3; font-weight: bold; font-size: 1.1rem;">●</span> Anatomically calibrated corneal diopter curvature (+43D)
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; color: #E2E8F0; font-size: 0.95rem;">
+              <span style="color: #A69FEA; font-weight: bold; font-size: 1.1rem;">●</span> Real-time mouse parallax &amp; optical scanning reticles
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; color: #F59E0B; font-weight: bold; font-size: 0.95rem;">
+              <span style="color: #F59E0B; font-size: 1.1rem;">●</span> Synchronized with the 3D Retinal Bowl &amp; 3D Eye Explorer
+            </div>
+          </div>
+
+          <div class="flex gap-3 items-center" style="flex-wrap: wrap;">
+            <a href="#eye-explorer" class="uiverse-pop-btn button" style="text-decoration: none;">
+              <span style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Open 3D Anatomy Lab &rarr;
+              </span>
+            </a>
+            <a href="#new-screening" class="btn-pill-outline">Technician Screening &rarr;</a>
+          </div>
+        </div>
+
+        <div>
+          <!-- Interactive Three.js 3D Floating Eye Globe Container -->
+          <div class="landing-3d-eye-wrapper" style="position: relative; width: 100%; height: 460px; border-radius: 16px; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7); border: 1px solid rgba(56, 189, 248, 0.3); background: radial-gradient(circle at center, #0B192C 0%, #030712 100%);">
+            <div id="landing-3d-eye-container" class="landing-3d-canvas" style="width: 100%; height: 100%; cursor: grab;"></div>
+            <div class="holographic-tag" style="position: absolute; z-index: 10; top: 12%; left: 8%;">
+              <span style="color: #00E5D3;">●</span> Cornea +43D Window
+            </div>
+            <div class="holographic-tag" style="position: absolute; z-index: 10; bottom: 16%; left: 6%;">
+              <span style="color: #A69FEA;">●</span> Sapphire Iris &amp; Pupil
+            </div>
+            <div class="holographic-tag" style="position: absolute; z-index: 10; top: 16%; right: 6%;">
+              <span style="color: #F59E0B;">●</span> Macular Fovea Focus
+            </div>
+            <div class="holographic-tag" style="position: absolute; z-index: 10; bottom: 12%; right: 8%;">
+              <span style="color: #EF4444;">●</span> Optic Nerve: 1.2M Axons
+            </div>
+            <div style="position: absolute; z-index: 10; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; color: #94A3B8; background: rgba(3, 7, 18, 0.85); padding: 5px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); pointer-events: none; white-space: nowrap;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline; vertical-align:-1px; margin-right:4px;"><rect x="6" y="3" width="12" height="18" rx="6"/><line x1="12" y1="7" x2="12" y2="11"/></svg>Drag or rotate viewport in 3D
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CLINICAL CAPABILITIES: FANNED CARDS SHOWCASE (From Uiverse.io)
+    ========================================================== -->
+    <section id="landing-fanned-showcase" class="occulus-section" style="padding-top: 3rem; padding-bottom: 4rem;">
+      <div style="text-align: center; max-width: 760px; margin: 0 auto 3.5rem auto;">
+        <span class="section-tag">ADVANCED ARCHITECTURE</span>
+        <h2 class="section-heading" style="margin-bottom: 0.75rem;">Next-Gen Retinal AI Pillars</h2>
+        <p class="section-subtext">Engineered for ophthalmology clinics, surgical centers, and high-throughput population screening.</p>
+      </div>
+
+      <div class="uiverse-fanned-deck-grid">
+        <!-- Pillar Card 1: Multi-Label Deep Learning (Rotating Border + 3D Pop Button) -->
+        <div class="rotating-pillar-card card">
+          <div class="pillar-card-content">
+            <div class="pillar-card-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 9V5H4V9H20ZM20 11H4V19H20V11ZM3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM5 12H8V17H5V12ZM5 6H7V8H5V6ZM9 6H11V8H9V6Z"></path>
+              </svg>
+            </div>
+            <h2>ConvNeXt-Tiny &amp; ASL</h2>
+            <p class="pillar-card-desc">
+              Six-head non-competing sigmoid classifier trained with Asymmetric Loss (ASL) to handle extreme ocular disease class imbalance without losing sensitivity.
+            </p>
+            <div class="pillar-card-action">
+              <a href="#model-performance" class="uiverse-pop-btn">View Model Transparency &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar Card 2: Explainable AI & Grad-CAM (Rotating Border + 3D Pop Button) -->
+        <div class="rotating-pillar-card card">
+          <div class="pillar-card-content">
+            <div class="pillar-card-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+              </svg>
+            </div>
+            <h2>Explainable Saliency</h2>
+            <p class="pillar-card-desc">
+              High-resolution Grad-CAM heatmaps highlight microaneurysms, hemorrhages, and optic disc anomalies directly on the fundus photograph for clinical audit.
+            </p>
+            <div class="pillar-card-action">
+              <a href="#new-screening" class="uiverse-pop-btn">Test Live Grad-CAM &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar Card 3: SaMD Decision Support (Rotating Border + 3D Pop Button) -->
+        <div class="rotating-pillar-card card">
+          <div class="pillar-card-content">
+            <div class="pillar-card-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.96.76 1.58V19z"/>
+              </svg>
+            </div>
+            <h2>SaMD Level-II Triage</h2>
+            <p class="pillar-card-desc">
+              Automated &lt;4h Urgent SLA breach tracking, specialist workload balancing, 3D Retinal Bowl review workbench, and SHA-256 digital signature governance.
+            </p>
+            <div class="pillar-card-action">
+              <a href="#doctor-dashboard" class="uiverse-pop-btn">Explore Triage Queue &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CLINICAL TELEMETRY & BENCHMARKS: ROTATING NEON CARDS (From Uiverse.io)
+    ========================================================== -->
+    <section id="landing-telemetry-cards" class="occulus-section" style="padding-top: 2rem; padding-bottom: 4rem;">
+      <div style="text-align: center; max-width: 760px; margin: 0 auto 3rem auto;">
+        <span class="section-tag">VALIDATED PERFORMANCE</span>
+        <h2 class="section-heading" style="margin-bottom: 0.75rem;">Live Clinical AI Telemetry</h2>
+        <p class="section-subtext">Multi-center diagnostic metrics, turnaround SLAs, and clinician agreement rates.</p>
+      </div>
+
+      <div class="uiverse-rotating-cards-grid">
+        <!-- Rotating Card 1: AI Agreement Rate -->
+        <div class="uiverse-rotating-card card">
+          <div class="rotating-card-inner">
+            <span class="rotating-card-badge">CONSENSUS</span>
+            <h2>94.2%</h2>
+            <div class="rotating-card-title">Clinician Agreement</div>
+            <p class="rotating-card-desc">High concordance benchmark across ODIR-5K and multi-center validation cohorts.</p>
+          </div>
+        </div>
+
+        <!-- Rotating Card 2: Urgent SLA -->
+        <div class="uiverse-rotating-card card">
+          <div class="rotating-card-inner">
+            <span class="rotating-card-badge">TRIAGE SLA</span>
+            <h2>&lt; 4h</h2>
+            <div class="rotating-card-title">Urgent Review Target</div>
+            <p class="rotating-card-desc">Automated escalation for severe macular edema, proliferative DR, and detachments.</p>
+          </div>
+        </div>
+
+        <!-- Rotating Card 3: Discriminative Power -->
+        <div class="uiverse-rotating-card card">
+          <div class="rotating-card-inner">
+            <span class="rotating-card-badge">DISCRIMINATIVE</span>
+            <h2>0.88</h2>
+            <div class="rotating-card-title">Mean ROC-AUC</div>
+            <p class="rotating-card-desc">Multi-label receiver operating characteristic across 6 concurrent retinal pathologies.</p>
+          </div>
+        </div>
+
+        <!-- Rotating Card 4: Architecture Heads -->
+        <div class="uiverse-rotating-card card">
+          <div class="rotating-card-inner">
+            <span class="rotating-card-badge">DEEP LEARNING</span>
+            <h2>6-Head</h2>
+            <div class="rotating-card-title">ASL Classifier</div>
+            <p class="rotating-card-desc">Non-competing sigmoid output heads trained with Asymmetric Loss for severe class imbalance.</p>
+          </div>
+        </div>
+
+        <!-- Rotating Card 5: Audit Trail -->
+        <div class="uiverse-rotating-card card">
+          <div class="rotating-card-inner">
+            <span class="rotating-card-badge">GOVERNANCE</span>
+            <h2>100%</h2>
+            <div class="rotating-card-title">Audit Trail</div>
+            <p class="rotating-card-desc">Cryptographic SHA-256 digital signatures on all clinician sign-offs and reports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- HOW IT WORKS Section -->
     <section id="landing-workflow" class="occulus-section">
@@ -199,37 +417,52 @@
 
       <div class="conditions-cards-grid">
         <a href="#new-screening" class="condition-thumb-card" onclick="setTimeout(() => ScreeningWorkflow.selectPreset('diabetes'), 100);">
-          <img src="assets/samples/sample_diabetes.png?v=fundus2" alt="Diabetic Retinopathy" class="condition-thumb-img">
+          <div style="position: relative; overflow: hidden; border-radius: 12px; margin-bottom: 0.75rem;">
+            <img src="assets/samples/sample_diabetes.png" alt="Diabetic Retinopathy Dataset Fundus" class="condition-thumb-img">
+            <span style="position: absolute; bottom: 8px; left: 8px; font-size: 0.68rem; font-weight: 700; background: rgba(15, 23, 42, 0.85); color: #A69FEA; padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.4); backdrop-filter: blur(4px);">Dataset Sample (D)</span>
+          </div>
           <div class="condition-thumb-title">Diabetic Retinopathy</div>
-          <div class="condition-thumb-desc">Damage to blood vessels in the retina.</div>
+          <div class="condition-thumb-desc">Damage to microvasculature, microaneurysms, and macular hard exudates.</div>
           <div class="condition-thumb-arrow">&rarr;</div>
         </a>
 
         <a href="#new-screening" class="condition-thumb-card" onclick="setTimeout(() => ScreeningWorkflow.selectPreset('glaucoma'), 100);">
-          <img src="assets/samples/sample_glaucoma.png?v=fundus2" alt="Glaucoma" class="condition-thumb-img">
+          <div style="position: relative; overflow: hidden; border-radius: 12px; margin-bottom: 0.75rem;">
+            <img src="assets/samples/sample_glaucoma.png" alt="Glaucoma Dataset Fundus" class="condition-thumb-img">
+            <span style="position: absolute; bottom: 8px; left: 8px; font-size: 0.68rem; font-weight: 700; background: rgba(15, 23, 42, 0.85); color: #A69FEA; padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.4); backdrop-filter: blur(4px);">Dataset Sample (G)</span>
+          </div>
           <div class="condition-thumb-title">Glaucoma</div>
-          <div class="condition-thumb-desc">Increased pressure damaging the optic nerve.</div>
+          <div class="condition-thumb-desc">Increased IOP causing optic cup-to-disc excavation &amp; RNFL thinning.</div>
           <div class="condition-thumb-arrow">&rarr;</div>
         </a>
 
         <a href="#new-screening" class="condition-thumb-card" onclick="setTimeout(() => ScreeningWorkflow.selectPreset('cataract'), 100);">
-          <img src="assets/samples/sample_cataract.png?v=fundus2" alt="Cataract" class="condition-thumb-img">
+          <div style="position: relative; overflow: hidden; border-radius: 12px; margin-bottom: 0.75rem;">
+            <img src="assets/samples/sample_cataract.png" alt="Cataract Dataset Fundus" class="condition-thumb-img">
+            <span style="position: absolute; bottom: 8px; left: 8px; font-size: 0.68rem; font-weight: 700; background: rgba(15, 23, 42, 0.85); color: #A69FEA; padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.4); backdrop-filter: blur(4px);">Dataset Sample (C)</span>
+          </div>
           <div class="condition-thumb-title">Cataract</div>
-          <div class="condition-thumb-desc">Clouding of the eye's natural lens.</div>
+          <div class="condition-thumb-desc">Clouding of natural crystalline lens causing optical media attenuation.</div>
           <div class="condition-thumb-arrow">&rarr;</div>
         </a>
 
         <a href="#new-screening" class="condition-thumb-card" onclick="setTimeout(() => ScreeningWorkflow.selectPreset('amd'), 100);">
-          <img src="assets/samples/sample_amd.png?v=fundus2" alt="AMD" class="condition-thumb-img">
+          <div style="position: relative; overflow: hidden; border-radius: 12px; margin-bottom: 0.75rem;">
+            <img src="assets/samples/sample_amd.png" alt="AMD Dataset Fundus" class="condition-thumb-img">
+            <span style="position: absolute; bottom: 8px; left: 8px; font-size: 0.68rem; font-weight: 700; background: rgba(15, 23, 42, 0.85); color: #A69FEA; padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.4); backdrop-filter: blur(4px);">Dataset Sample (A)</span>
+          </div>
           <div class="condition-thumb-title">AMD</div>
-          <div class="condition-thumb-desc">Changes in the macula affecting central vision.</div>
+          <div class="condition-thumb-desc">Subretinal basal laminar drusen clusters and macular central distortion.</div>
           <div class="condition-thumb-arrow">&rarr;</div>
         </a>
 
         <a href="#new-screening" class="condition-thumb-card" onclick="setTimeout(() => ScreeningWorkflow.selectPreset('hypertension'), 100);">
-          <img src="assets/samples/sample_hypertension.png?v=fundus2" alt="Hypertensive Retinopathy" class="condition-thumb-img">
+          <div style="position: relative; overflow: hidden; border-radius: 12px; margin-bottom: 0.75rem;">
+            <img src="assets/samples/sample_hypertension.png" alt="Hypertensive Retinopathy Dataset Fundus" class="condition-thumb-img">
+            <span style="position: absolute; bottom: 8px; left: 8px; font-size: 0.68rem; font-weight: 700; background: rgba(15, 23, 42, 0.85); color: #A69FEA; padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.4); backdrop-filter: blur(4px);">Dataset Sample (H)</span>
+          </div>
           <div class="condition-thumb-title">Hypertensive Retinopathy</div>
-          <div class="condition-thumb-desc">Blood vessel changes due to high blood pressure.</div>
+          <div class="condition-thumb-desc">Arteriolar copper-wiring, A/V nicking, and flame-shaped hemorrhages.</div>
           <div class="condition-thumb-arrow">&rarr;</div>
         </a>
       </div>
@@ -243,7 +476,7 @@
           <h2 class="cta-heading">Ready to begin<br>AI-assisted screening?</h2>
           <p class="cta-subtext">Join healthcare professionals using Occulus to build a smarter, faster and more reliable screening process.</p>
           <div class="cta-actions">
-            <a href="#login" class="btn-pill-primary" style="padding: 0.75rem 1.75rem;">Sign In &rarr;</a>
+            <a href="#login" class="uiverse-pop-btn button" style="text-decoration: none;">Sign In &amp; Begin &rarr;</a>
           </div>
         </div>
         <div>
@@ -259,40 +492,138 @@
   ========================================================== -->
   <div id="view-login" class="login-view" style="display: none;">
     <div class="login-card">
-      <div class="text-center" style="margin-bottom: 2rem;">
-        <div class="brand-logo-icon" style="margin: 0 auto 1rem; width: 48px; height: 48px;">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M2 12c2.5-5 6.5-8 10-8s7.5 3 10 8c-2.5 5-6.5 8-10 8s-7.5-3-10-8z"/>
-          </svg>
+      <div class="text-center" style="margin-bottom: 1.5rem;">
+        <div style="margin: 0 auto 1rem; display: flex; justify-content: center;">
+          <img src="assets/occulus_navbar_logo.png" alt="OCCULUS" style="height: 48px; width: auto; object-fit: contain;">
         </div>
-        <h2 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Occulus Clinician Portal</h2>
-        <p class="text-xs text-muted">Occulus Diagnostic Screening Platform</p>
+        <h2 style="font-size: 1.6rem; margin-bottom: 0.35rem; font-weight: 800; color: #0F172A; letter-spacing: -0.02em;">Clinician Diagnostic Portal</h2>
+        <p class="text-xs" style="color: #6154D9; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;">Intelligent Retinal Screening &amp; Vitreoretinal Analytics</p>
       </div>
 
-      <form onsubmit="event.preventDefault(); AppRouter.setRole('doctor'); AppRouter.navigate('doctor-dashboard');">
-        <div class="form-group">
-          <label class="form-label">Hospital Email / Username</label>
-          <input type="email" class="form-control" value="s.jenkins@occulus-hospital.org" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Password</label>
-          <input type="password" class="form-control" value="••••••••••••" required>
-        </div>
-        <div class="flex items-center justify-between text-xs text-muted" style="margin-bottom: 1.5rem;">
-          <label class="flex items-center gap-2">
-            <input type="checkbox" checked> Remember this station
-          </label>
-          <a href="#login" class="text-brand font-semibold">Forgot Credentials?</a>
-        </div>
-        <button type="submit" class="btn btn-primary w-full btn-lg">Sign In to Workspace</button>
-      </form>
+      <!-- Security & Cloud Badges -->
+      <div class="auth-badge-row">
+        <span class="auth-neon-badge">
+          <span style="font-size: 0.8rem;">●</span> Neon Cloud Connected
+        </span>
+        <span class="auth-security-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>HIPAA / HL7 Ready</span>
+        </span>
+        <span class="auth-security-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>256-Bit TLS Diagnostic Gate</span>
+        </span>
+      </div>
 
-      <div class="demo-account-box">
-        <div class="text-xs font-semibold text-brand" style="margin-bottom: 0.5rem;">⚡ Instant Role Switcher (One-Click Demo):</div>
-        <div class="flex gap-2">
-          <button id="demo-login-doctor" class="btn btn-secondary btn-sm w-full">Sign in as Doctor</button>
-          <button id="demo-login-admin" class="btn btn-secondary btn-sm w-full">Sign in as Admin</button>
+      <!-- Segmented Navigation Tabs: Sign In vs Register -->
+      <div class="auth-nav-tabs">
+        <div id="tab-auth-login" class="auth-nav-tab active" onclick="AppRouter.switchAuthTab('login')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Sign In</span>
+        </div>
+        <div id="tab-auth-register" class="auth-nav-tab" onclick="AppRouter.switchAuthTab('register')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          <span>Register Clinician</span>
+        </div>
+      </div>
+
+      <!-- TAB 1: SIGN IN FORM -->
+      <div id="auth-panel-login">
+        <div id="login-alert-msg" style="display: none; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.82rem; margin-bottom: 1rem;"></div>
+        <form id="form-auth-login" onsubmit="AppRouter.submitLogin(event)">
+          <div class="form-group">
+            <label class="form-label" style="font-weight: 600; color: #334155;">Hospital Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="name@occulus-hospital.org" value="s.deshmukh@occulus-hospital.org" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="font-weight: 600; color: #334155;">Access Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter clinical password" value="doctor123" required>
+          </div>
+          <div class="flex items-center justify-between text-xs text-muted" style="margin-bottom: 1.5rem;">
+            <label class="flex items-center gap-2" style="cursor: pointer;">
+              <input type="checkbox" checked> Remember clinical workstation
+            </label>
+            <a href="javascript:void(0)" onclick="alert('Password reset instructions dispatched to your institution security administrator.')" class="text-brand font-semibold">Forgot Credentials?</a>
+          </div>
+          <button type="submit" id="btn-login-submit" class="btn btn-primary w-full btn-lg" style="box-shadow: 0 4px 14px rgba(97, 84, 217, 0.35);">
+            Sign In to Clinical Workspace &rarr;
+          </button>
+        </form>
+
+        <div class="demo-account-box">
+          <div class="text-xs font-semibold text-brand" style="margin-bottom: 0.65rem; display: flex; align-items: center; justify-content: space-between;">
+            <span>Quick Demonstration Personas:</span>
+            <span style="font-size: 0.68rem; color: #64748B;">Neon Database Synced</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="demo-login-doctor" class="btn btn-secondary btn-sm" style="font-size: 0.78rem; text-align: left; padding: 0.45rem 0.65rem;">
+              <strong>Dr. S. Deshmukh, MD</strong>
+              <div style="font-size: 0.68rem; color: #64748B;">Attending Ophthalmologist</div>
+            </button>
+            <button type="button" id="demo-login-admin" class="btn btn-secondary btn-sm" style="font-size: 0.78rem; text-align: left; padding: 0.45rem 0.65rem;">
+              <strong>Dr. R. Vance, MD</strong>
+              <div style="font-size: 0.68rem; color: #64748B;">Chief Administrator</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: REGISTER CLINICIAN FORM (Neon Cloud Synced) -->
+      <div id="auth-panel-register" style="display: none;">
+        <form id="form-auth-register" onsubmit="AppRouter.submitRegister(event)">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-group">
+              <label class="form-label" style="font-weight: 600; color: #334155;">Full Name &amp; Title</label>
+              <input type="text" id="reg-name" class="form-control" placeholder="Dr. Elena Thorne, MD" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-weight: 600; color: #334155;">Staff Role</label>
+              <select id="reg-role" class="form-control">
+                <option value="doctor">Ophthalmologist / Specialist</option>
+                <option value="technician">Clinical Imaging Technician</option>
+                <option value="admin">Hospital Administrator</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" style="font-weight: 600; color: #334155;">Institutional Email</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="e.thorne@hospital.org" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-group">
+              <label class="form-label" style="font-weight: 600; color: #334155;">Password</label>
+              <input type="password" id="reg-password" class="form-control" placeholder="Minimum 6 characters" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-weight: 600; color: #334155;">Medical License / ID</label>
+              <input type="text" id="reg-license" class="form-control" placeholder="LIC-MED-8491" value="LIC-MED-9204">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+            <div class="form-group">
+              <label class="form-label" style="font-weight: 600; color: #334155;">Hospital / Health Center</label>
+              <input type="text" id="reg-hospital" class="form-control" placeholder="Occulus Eye Institute" value="Occulus Eye Institute">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-weight: 600; color: #334155;">Clinical Department</label>
+              <input type="text" id="reg-dept" class="form-control" placeholder="Retina &amp; Vitreous" value="Vitreoretinal Diagnostics">
+            </div>
+          </div>
+
+          <div id="reg-alert-msg" style="display: none; padding: 0.75rem; border-radius: 8px; font-size: 0.8rem; margin-bottom: 1rem;"></div>
+
+          <button type="submit" id="btn-register-submit" class="uiverse-pop-btn button w-full" style="width: 100%; margin-top: 1rem; border-width: 5px;">
+            Register Clinician &amp; Sync to Neon &rarr;
+          </button>
+        </form>
+
+        <div class="text-center" style="margin-top: 1rem;">
+          <a href="javascript:void(0)" onclick="AppRouter.switchAuthTab('login')" class="text-xs text-brand font-semibold">
+            &larr; Already have a staff login? Return to Sign In
+          </a>
         </div>
       </div>
     </div>
@@ -307,15 +638,12 @@
     <!-- Global Clinical Sidebar -->
     <aside id="app-sidebar" class="app-sidebar">
       <div class="sidebar-header">
-        <div class="brand-logo-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M2 12c2.5-5 6.5-8 10-8s7.5 3 10 8c-2.5 5-6.5 8-10 8s-7.5-3-10-8z"/>
-          </svg>
+        <div class="brand-logo-icon" style="background: transparent; border: none; padding: 0; box-shadow: none;">
+          <img src="assets/occulus_symbol.png" alt="Occulus" style="width: 36px; height: auto; object-fit: contain;">
         </div>
         <div>
-          <div class="brand-text-title">Occulus</div>
-          <div class="brand-text-sub">Clinical Platform</div>
+          <div class="brand-text-title" style="letter-spacing: 0.05em; font-size: 1.15rem; color: #110D3B;">OCCULUS</div>
+          <div class="brand-text-sub" style="color: #6154D9; font-weight: 700; font-size: 0.65rem;">AI Retinal Screening</div>
         </div>
       </div>
 
@@ -356,6 +684,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               <span>Health Trends</span>
             </a></li>
+            <li class="nav-item"><a href="#model-performance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              <span>AI Performance</span>
+            </a></li>
           </ul>
         </div>
 
@@ -379,6 +711,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               <span>Screening Audit</span>
             </a></li>
+            <li class="nav-item"><a href="#model-performance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              <span>AI Transparency</span>
+            </a></li>
           </ul>
         </div>
 
@@ -400,14 +736,18 @@
       <div class="sidebar-footer">
         <div id="role-switcher-card" class="role-switcher-card" title="Click to toggle between Doctor and Admin">
           <div class="flex items-center gap-2">
-            <div class="user-avatar current-user-avatar">SJ</div>
+            <div class="user-avatar current-user-avatar">SD</div>
             <div style="overflow: hidden;">
-              <div class="text-xs font-bold text-title current-user-name">Dr. Sarah Jenkins</div>
+              <div class="text-xs font-bold text-title current-user-name">Dr. Shreya Deshmukh</div>
               <div class="text-xs text-muted current-user-role">Ophthalmologist</div>
             </div>
           </div>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 10 12 15 17 10"/></svg>
         </div>
+        <button id="btn-sidebar-logout" onclick="AppRouter.logout()" class="btn btn-ghost btn-sm w-full" style="margin-top: 0.65rem; justify-content: flex-start; gap: 8px; font-size: 0.78rem; font-weight: 600; color: #64748B; border: 1px solid #E2E8F0; background: #FFFFFF; border-radius: 8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out Session</span>
+        </button>
       </div>
     </aside>
 
@@ -426,132 +766,456 @@
         </div>
 
         <div class="topbar-right">
+          <!-- Global Clinical Search -->
+          <div class="topbar-global-search">
+            <div class="uiverse-search-bar">
+              <div class="uiverse-search-icon-box">
+                <svg viewBox="0 0 20 20" aria-hidden="true" class="uiverse-search-svg">
+                  <path d="M16.72 17.78a.75.75 0 1 0 1.06-1.06l-1.06 1.06ZM9 14.5A5.5 5.5 0 0 1 3.5 9H2a7 7 0 0 0 7 7v-1.5ZM3.5 9A5.5 5.5 0 0 1 9 3.5V2a7 7 0 0 0-7 7h1.5ZM9 3.5A5.5 5.5 0 0 1 14.5 9H16a7 7 0 0 0-7-7v1.5Zm3.89 10.45 3.83 3.83 1.06-1.06-3.83-3.83-1.06 1.06ZM14.5 9a5.48 5.48 0 0 1-1.61 3.89l1.06 1.06A6.98 6.98 0 0 0 16 9h-1.5Zm-1.61 3.89A5.48 5.48 0 0 1 9 14.5V16a6.98 6.98 0 0 0 4.95-2.05l-1.06-1.06Z"></path>
+                </svg>
+              </div>
+              <input type="text" id="topbar-global-search-input" class="uiverse-search-input" placeholder="Quick search patient, Case ID, MRN..." autocomplete="off">
+              <span class="search-kbd" style="align-self: center; margin-right: 6px; font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; background: var(--color-100); color: var(--color-800); font-weight: 700;">⌘K</span>
+              <button type="button" class="uiverse-search-btn" onclick="AppRouter.handleGlobalSearch(document.getElementById('topbar-global-search-input').value)">Search</button>
+            </div>
+            <div id="topbar-global-search-dropdown" class="topbar-search-dropdown" style="display: none;"></div>
+          </div>
+
+          <!-- Hospital Node Pill -->
           <div class="hospital-badge">
             <span class="pulse-dot"></span>
             <span>Occulus Eye Institute</span>
           </div>
-          <button class="topbar-btn" title="Clinical Notifications">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span class="badge-dot"></span>
-          </button>
-          <div class="user-profile-pill" onclick="AppRouter.navigate('profile-settings')">
-            <div class="user-avatar current-user-avatar">SJ</div>
-            <span class="text-xs font-semibold current-user-name">Dr. Sarah Jenkins</span>
+
+          <!-- Notification Center -->
+          <div style="position: relative;">
+            <button id="btn-topbar-notifs" class="topbar-btn" title="Clinical Notifications" onclick="AppRouter.toggleNotificationsPopover(event)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="badge-dot" id="topbar-notif-dot"></span>
+            </button>
+            <div id="topbar-notifs-popover" class="topbar-notifs-popover" style="display: none;">
+              <div class="notif-header">
+                <div>
+                  <div class="font-bold text-sm text-slate-900">Clinical Triage Alerts</div>
+                  <div class="text-xxs text-muted">Cases requiring prompt clinician sign-off</div>
+                </div>
+                <span class="sla-badge sla-urgent" id="notif-urgent-count" style="font-size: 0.68rem; padding: 2px 7px;">3 Urgent</span>
+              </div>
+              <div class="notif-body" id="notif-list-container">
+                <!-- Dynamically populated -->
+              </div>
+              <div class="notif-footer">
+                <a href="#doctor-dashboard" onclick="AppRouter.switchTriageTab('urgent'); AppRouter.toggleNotificationsPopover();">View All Urgent Triage Cases &rarr;</a>
+              </div>
+            </div>
           </div>
+
+                    <!-- Dark / Light Mode Toggle Button -->
+          <button id="btn-theme-toggle" class="topbar-btn theme-toggle-btn" title="Toggle Light / Dark Mode" onclick="AppTheme.toggle()" aria-label="Toggle Theme">
+            <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+<!-- User Profile -->
+          <div class="user-profile-pill" onclick="AppRouter.navigate('profile-settings')" title="Manage clinician profile">
+            <div class="user-avatar current-user-avatar">SD</div>
+            <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.15;">
+              <span class="text-xs font-semibold current-user-name" style="color: #0F172A;">Dr. Shreya Deshmukh</span>
+              <span class="text-xxs text-muted" style="font-size: 0.68rem; color: #64748B;">Vitreoretinal Specialist</span>
+            </div>
+          </div>
+
+          <!-- Sign Out -->
+          <button id="btn-topbar-logout" class="btn btn-secondary btn-sm" onclick="AppRouter.logout()" title="Sign out of clinical session" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.78rem; padding: 0.4rem 0.85rem; border-color: #CBD5E1; color: #334155; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Sign Out</span>
+          </button>
         </div>
       </header>
 
       <!-- =========================================================
-           VIEW 3: DOCTOR DASHBOARD
+           VIEW 3: DOCTOR DASHBOARD (CLINICAL REDESIGN)
       ========================================================== -->
       <main id="view-doctor-dashboard" class="app-view-page page-container">
-        <div class="flex items-center justify-between" style="margin-bottom: 2rem;">
+        <!-- Hospital Command Center Header -->
+        <div class="clinical-page-header">
           <div>
-            <h1 style="font-size: 1.85rem; margin-bottom: 0.25rem;">Ophthalmologist Screening Dashboard</h1>
-            <p class="text-sm text-muted">Real-time status overview of AI-assisted retinal diagnostic cases.</p>
+            <div class="clinical-dept-pill">
+              <span class="clinical-pulse-dot"></span>
+              <span>LIVE CLINICAL COMMAND &bull; Vitreoretinal Diagnostics Division &bull; SaMD Level-II Active</span>
+            </div>
+            <h1 class="clinical-page-title">Clinical Dashboard</h1>
+            <p class="clinical-page-desc">Retinal screening activity, multi-doctor triage queue, and departmental throughput.</p>
           </div>
-          <div class="flex gap-3">
-            <a href="#new-screening" class="btn btn-primary">+ New Screening</a>
-            <a href="#screening-history" class="btn btn-secondary">Screening Records</a>
-          </div>
-        </div>
-
-        <!-- 4 KPI Stat Cards -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
-          <div class="stat-card">
-            <div>
-              <div class="stat-title">Total Screenings</div>
-              <div class="stat-value">128</div>
-              <div class="stat-badge-trend positive">↑ 12% vs last month</div>
-            </div>
-            <div class="stat-icon-wrapper">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div>
-              <div class="stat-title">This Month</div>
-              <div class="stat-value">32</div>
-              <div class="stat-badge-trend positive">↑ 8 new this week</div>
-            </div>
-            <div class="stat-icon-wrapper" style="background: #EFF6FF; color: #2563EB;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div>
-              <div class="stat-title">Requires Review</div>
-              <div class="stat-value" style="color: #D97706;">17</div>
-              <div class="stat-badge-trend" style="background: #FFFBEB; color: #D97706;">Pending specialist sign-off</div>
-            </div>
-            <div class="stat-icon-wrapper" style="background: #FFFBEB; color: #D97706;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            </div>
-          </div>
-
-          <div class="stat-card">
-            <div>
-              <div class="stat-title">Re-upload Needed</div>
-              <div class="stat-value" style="color: #DC2626;">6</div>
-              <div class="stat-badge-trend" style="background: #FEF2F2; color: #DC2626;">Blur / Low illumination</div>
-            </div>
-            <div class="stat-icon-wrapper" style="background: #FEF2F2; color: #DC2626;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            </div>
+          <div class="clinical-header-actions">
+            <a href="#new-screening" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; padding: 0.55rem 1.15rem; box-shadow: 0 2px 4px rgba(62, 46, 209, 0.2);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span> New Screening</span>
+            </a>
+            <a href="#screening-history" class="btn btn-secondary" style="font-weight: 600; padding: 0.55rem 1rem;">
+              <span>Screening History</span>
+            </a>
           </div>
         </div>
 
-        <!-- Charts Grid -->
-        <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
-          <div class="card">
-            <div class="flex items-center justify-between" style="margin-bottom: 1.25rem;">
-              <div>
-                <h3 style="font-size: 1.1rem;">Screening Volume Activity</h3>
-                <p class="text-xs text-muted">Monthly clinical screenings conducted via Occulus</p>
+                <!-- Shift Briefing Master Card -->
+        <div class="shift-briefing-card">
+          <div class="shift-briefing-header">
+            <h3 class="shift-briefing-title">Shift Briefing</h3>
+            <div class="shift-briefing-meta">
+              <span class="shift-briefing-time" id="shift-briefing-time">Updated 04:57 AM</span>
+              <button class="btn shift-briefing-btn" onclick="AppRouter.refreshShiftBriefing()" title="Refresh shift telemetry">Refresh</button>
+              <button class="btn shift-briefing-btn" onclick="AppRouter.copyHandoverNote()" title="Copy clinical handover note to clipboard">Copy handover note</button>
+            </div>
+          </div>
+          <p class="shift-briefing-text" id="shift-briefing-text">
+            <strong><span id="shift-awaiting-count">5</span></strong> of <span id="shift-total-count">7</span> screenings are awaiting sign-off, <strong><span id="shift-urgent-count">2</span></strong> of them urgent. <strong><span id="shift-disagreed-count">1</span></strong> past AI result was disagreed with and may need a second look. Start with the urgent cases below.
+          </p>
+        </div>
+
+        <!-- Executive Action & Urgent Case Row -->
+        <div class="dashboard-executive-row">
+          <!-- Next Up: Most Urgent Case Spotlight -->
+          <div class="urgent-case-spotlight-card">
+            <div class="urgent-case-content">
+              <div class="urgent-patient-avatar">AD</div>
+              <div class="urgent-case-details">
+                <span class="urgent-case-kicker">Next up: most urgent case</span>
+                <h2 class="urgent-case-name">Amit Deshmukh</h2>
+                <div class="urgent-case-meta">
+                  <span class="id-monospace" style="font-weight: 700; color: #1E293B;">OC-1041</span>
+                  <span class="meta-separator">&bull;</span>
+                  <span class="urgent-finding-text">Diabetic Retinopathy detected</span>
+                  <span class="meta-separator">&bull;</span>
+                  <span>Dr. Shreya Deshmukh, MD</span>
+                </div>
+                <div class="urgent-case-actions">
+                  <button class="btn btn-workbench-primary" onclick="ScreeningWorkflow.openReviewWorkbench('OC-1041')">
+                    Open review workbench
+                  </button>
+                  <button class="btn btn-quickview" onclick="AppRouter.openQuickViewCase('OC-1041')">
+                    Quick view
+                  </button>
+                </div>
               </div>
-              <span class="badge badge-info">2026 Season</span>
             </div>
-            <div id="dashboard-activity-chart" style="height: 210px;"></div>
+            <div class="urgent-case-countdown-box">
+              <div class="sla-countdown-timer" id="sla-urgent-countdown">02:44:57</div>
+              <div class="sla-countdown-label">until SLA breach</div>
+            </div>
           </div>
 
-          <div class="card">
-            <div class="flex items-center justify-between" style="margin-bottom: 1.25rem;">
-              <div>
-                <h3 style="font-size: 1.1rem;">Pathology Distribution</h3>
-                <p class="text-xs text-muted">Positive flags across monitored disease categories</p>
-              </div>
-              <span class="badge badge-normal">Multi-Label</span>
+          <!-- Specialist Workload Card -->
+          <div class="specialist-workload-card">
+            <div class="workload-card-header">
+              <h3 class="workload-card-title">Specialist Workload</h3>
+              <span class="workload-card-sub">Pending cases</span>
             </div>
-            <div id="dashboard-dist-bars"></div>
+            <div class="workload-card-body">
+              <div class="workload-row">
+                <span class="workload-name">Dr. Shreya Deshmukh</span>
+                <div class="workload-track">
+                  <div class="workload-fill-shreya" style="width: 80%;"></div>
+                </div>
+                <span class="workload-val" id="workload-shreya-val">4</span>
+              </div>
+              <div class="workload-row">
+                <span class="workload-name">Dr. A. Menon</span>
+                <div class="workload-track">
+                  <div class="workload-fill-menon" style="width: 20%;"></div>
+                </div>
+                <span class="workload-val" id="workload-menon-val">1</span>
+              </div>
+              <div class="workload-suggestion-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>Suggestion: move one case from Dr. Shreya Deshmukh to Dr. A. Menon to balance the load.</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Recent Screenings Table -->
-        <div class="card">
-          <div class="flex items-center justify-between" style="margin-bottom: 1.25rem;">
-            <div>
-              <h3 style="font-size: 1.1rem;">Recent Patient Screenings</h3>
-              <p class="text-xs text-muted">Latest diagnostic AI screening submissions</p>
+<!-- Operational KPI Command Strip -->
+        <div class="clinical-kpi-grid">
+          <!-- Total Screenings (From Uiverse.io - Cutout Gradient Card) -->
+          <div class="uiverse-cutout-card kpi-variant-1">
+            <div class="top-section">
+              <div class="border"></div>
+              <div class="icons">
+                <div class="logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+                </div>
+                <span class="card-badge">LIVE SLA</span>
+              </div>
+              <div class="kpi-center-value">
+                <span class="kpi-val-display" id="kpi-today-volume">140</span>
+              </div>
             </div>
-            <a href="#screening-history" class="btn btn-secondary btn-sm">View All 128 Records →</a>
+            <div class="bottom-section">
+              <span class="title">Total Screenings</span>
+              <div class="row row1">
+                <div class="item">
+                  <span class="big-text">100%</span>
+                  <span class="regular-text">Ingestion SLA</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">Active</span>
+                  <span class="regular-text">Pipeline</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">All-Time</span>
+                  <span class="regular-text">Archival</span>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- Awaiting Review / Sign-off (From Uiverse.io - Cutout Gradient Card) -->
+          <div class="uiverse-cutout-card kpi-variant-2">
+            <div class="top-section">
+              <div class="border"></div>
+              <div class="icons">
+                <div class="logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <span class="card-badge">ACTIVE</span>
+              </div>
+              <div class="kpi-center-value">
+                <span class="kpi-val-display" id="kpi-pending-count">11</span>
+              </div>
+            </div>
+            <div class="bottom-section">
+              <span class="title">Awaiting Sign-off</span>
+              <div class="row row1">
+                <div class="item">
+                  <span class="big-text">Requires</span>
+                  <span class="regular-text">MD Signature</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">Pending</span>
+                  <span class="regular-text">Audit</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">Priority</span>
+                  <span class="regular-text">Queue</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Urgent SLA < 4h (From Uiverse.io - Cutout Gradient Card) -->
+          <div class="uiverse-cutout-card kpi-variant-3">
+            <div class="top-section">
+              <div class="border"></div>
+              <div class="icons">
+                <div class="logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <span class="card-badge">URGENT</span>
+              </div>
+              <div class="kpi-center-value">
+                <span class="kpi-val-display" id="kpi-urgent-queue">5</span>
+              </div>
+            </div>
+            <div class="bottom-section">
+              <span class="title">Urgent SLA &lt; 4h</span>
+              <div class="row row1">
+                <div class="item">
+                  <span class="big-text">&lt; 4h</span>
+                  <span class="regular-text">Target SLA</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">Fast-Track</span>
+                  <span class="regular-text">Review</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">Critical</span>
+                  <span class="regular-text">Triage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dr. Shreya's Queue (From Uiverse.io - Cutout Gradient Card) -->
+          <div class="uiverse-cutout-card kpi-variant-4">
+            <div class="top-section">
+              <div class="border"></div>
+              <div class="icons">
+                <div class="logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <span class="card-badge">SPECIALIST</span>
+              </div>
+              <div class="kpi-center-value">
+                <span class="kpi-val-display" id="kpi-doctor-workload">7 cases</span>
+              </div>
+            </div>
+            <div class="bottom-section">
+              <span class="title">Dr. Shreya's Queue</span>
+              <div class="row row1">
+                <div class="item">
+                  <span class="big-text">Attending</span>
+                  <span class="regular-text">Ophthal MD</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">Balanced</span>
+                  <span class="regular-text">Workload</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">Priority</span>
+                  <span class="regular-text">Assigned</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Agreement Rate (From Uiverse.io - Cutout Gradient Card) -->
+          <div class="uiverse-cutout-card kpi-variant-5">
+            <div class="top-section">
+              <div class="border"></div>
+              <div class="icons">
+                <div class="logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <span class="card-badge">ODIR-5K</span>
+              </div>
+              <div class="kpi-center-value">
+                <span class="kpi-val-display" id="kpi-agreement-rate">94.2%</span>
+              </div>
+            </div>
+            <div class="bottom-section">
+              <span class="title">AI Agreement Rate</span>
+              <div class="row row1">
+                <div class="item">
+                  <span class="big-text">High</span>
+                  <span class="regular-text">Consensus</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">ASL</span>
+                  <span class="regular-text">6-Head</span>
+                </div>
+                <div class="item">
+                  <span class="big-text">0.88</span>
+                  <span class="regular-text">ROC-AUC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Triage Queue Master Card -->
+        <div class="card" style="margin-bottom: 2rem; padding: 1.25rem 1.5rem;">
+          <div class="flex items-center justify-between" style="flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--surface-border); padding-bottom: 1rem;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <h3 style="font-size: 1.15rem; font-weight: 700; margin: 0; color: #0F172A;">Multi-Doctor Clinical Case Queue</h3>
+                <span class="sla-badge sla-routine" style="font-size: 0.68rem;">Live Prioritization</span>
+              </div>
+              <p class="text-xs text-muted" style="margin: 0;">Sort and triage incoming fundus screenings by assignment, clinical urgency, or referral requirements.</p>
+            </div>
+            
+            <!-- Triage Tabs -->
+            <div class="triage-tab-bar" id="triage-filter-tabs">
+              <button class="triage-tab active" data-filter="all">All Cases ( <span id="triage-cnt-all">7</span> )</button>
+              <button class="triage-tab" data-filter="my_queue">Assigned to Me ( <span id="triage-cnt-my">5</span> )</button>
+              <button class="triage-tab" data-filter="urgent">Urgent SLA &lt;4h ( <span id="triage-cnt-urgent">2</span> )</button>
+              <button class="triage-tab" data-filter="pending">Awaiting Review ( <span id="triage-cnt-pending">5</span> )</button>
+              <button class="triage-tab" data-filter="approved">Approved &amp; Signed ( <span id="triage-cnt-approved">2</span> )</button>
+              <button class="triage-tab" data-filter="referrals">Referrals ( <span id="triage-cnt-referrals">0</span> )</button>
+            </div>
+          </div>
+
+                    <!-- Triage Queue Toolbar -->
+          <div class="triage-toolbar-row">
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex: 1;">
+              <div class="uiverse-search-bar" style="max-width: 480px;">
+                <div class="uiverse-search-icon-box">
+                  <svg viewBox="0 0 20 20" aria-hidden="true" class="uiverse-search-svg">
+                    <path d="M16.72 17.78a.75.75 0 1 0 1.06-1.06l-1.06 1.06ZM9 14.5A5.5 5.5 0 0 1 3.5 9H2a7 7 0 0 0 7 7v-1.5ZM3.5 9A5.5 5.5 0 0 1 9 3.5V2a7 7 0 0 0-7 7h1.5ZM9 3.5A5.5 5.5 0 0 1 14.5 9H16a7 7 0 0 0-7-7v1.5Zm3.89 10.45 3.83 3.83 1.06-1.06-3.83-3.83-1.06 1.06ZM14.5 9a5.48 5.48 0 0 1-1.61 3.89l1.06 1.06A6.98 6.98 0 0 0 16 9h-1.5Zm-1.61 3.89A5.48 5.48 0 0 1 9 14.5V16a6.98 6.98 0 0 0 4.95-2.05l-1.06-1.06Z"></path>
+                  </svg>
+                </div>
+                <input type="text" id="triage-filter-input" class="uiverse-search-input" placeholder="Filter this queue by name, ID or findings..." oninput="AppRouter.handleTriageSearch(this.value)">
+                <button type="button" class="uiverse-search-btn" onclick="AppRouter.handleTriageSearch(document.getElementById('triage-filter-input').value)">Search</button>
+              </div>
+              <div class="triage-sort-wrap">
+                <select id="triage-sort-select" class="triage-sort-select" onchange="AppRouter.handleTriageSort(this.value)">
+                  <option value="priority">Sort: Priority</option>
+                  <option value="newest">Sort: Newest First</option>
+                  <option value="oldest">Sort: Oldest First</option>
+                  <option value="name">Sort: Patient Name</option>
+                </select>
+              </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <label class="triage-checkbox-label" title="Select all shown cases">
+                <input type="checkbox" id="triage-select-all" onchange="AppRouter.toggleSelectAllTriage(this.checked)">
+              </label>
+              <div class="auto-refresh-badge" id="triage-auto-refresh">
+                <span class="pulse-dot-green"></span>
+                <span id="triage-auto-refresh-text">Auto-refresh 60s</span>
+              </div>
+              <span class="triage-shown-badge" id="triage-shown-count">7 shown</span>
+              <button class="btn triage-export-btn" onclick="AppRouter.exportTriageCSV()" title="Export filtered triage queue to CSV">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+<!-- Queue Table -->
           <div class="table-responsive">
-            <table class="clinical-table">
+            <table class="table-clinical-modern" id="triage-table">
               <thead>
                 <tr>
-                  <th>Screening ID</th>
-                  <th>Patient</th>
-                  <th>Date</th>
-                  <th>Eye Side</th>
-                  <th>AI Findings</th>
-                  <th>Clinical Status</th>
-                  <th>Action</th>
+                  <th style="width: 130px;">Case ID</th>
+                  <th style="min-width: 170px;">Patient Details</th>
+                  <th style="width: 130px;">Date &amp; Eye</th>
+                  <th style="width: 130px;">Priority SLA</th>
+                  <th style="min-width: 190px;">AI Diagnostic Finding</th>
+                  <th style="width: 140px;">Doctor Review</th>
+                  <th style="min-width: 160px;">Assigned Specialist</th>
+                  <th style="text-align: right; width: 110px;">Action</th>
                 </tr>
               </thead>
               <tbody id="dash-recent-table-body"></tbody>
             </table>
+          </div>
+        </div>
+
+        <!-- Operational Analytics Grid -->
+        <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+          <div class="card" style="padding: 1.35rem 1.5rem;">
+            <div class="flex items-center justify-between" style="margin-bottom: 1.25rem;">
+              <div>
+                <h3 style="font-size: 1.05rem; font-weight: 700; color: #0F172A; margin: 0 0 0.25rem 0;">Screening Volume &amp; Daily Ingestion Trend</h3>
+                <p class="text-xs text-muted" style="margin: 0;">Daily patient intake and AI classification volume across recent clinical days</p>
+              </div>
+              <span class="badge badge-info" style="font-size: 0.72rem;">Live 7-Day Trend</span>
+            </div>
+            <div id="dashboard-activity-chart" style="height: 220px;"></div>
+          </div>
+
+          <div class="card" style="padding: 1.35rem 1.5rem;">
+            <div class="flex items-center justify-between" style="margin-bottom: 1.25rem;">
+              <div>
+                <h3 style="font-size: 1.05rem; font-weight: 700; color: #0F172A; margin: 0 0 0.25rem 0;">AI Concordance &amp; Disease Prevalence</h3>
+                <p class="text-xs text-muted" style="margin: 0;">Distribution of identified ocular conditions across total screening cohort</p>
+              </div>
+              <span class="badge badge-normal" style="font-size: 0.72rem;">Clinical Audit</span>
+            </div>
+            <div id="dashboard-dist-bars"></div>
           </div>
         </div>
       </main>
@@ -577,8 +1241,16 @@
             </h3>
 
             <div class="form-group">
+              <div class="flex items-center justify-between" style="margin-bottom: 0.35rem;">
+                <label class="form-label" style="margin: 0;">Select Registered Patient</label>
+                <button type="button" class="btn-register-pat-pill" onclick="AppRouter.openRegisterPatientModal()">+ Register New Patient</button>
+              </div>
+              <select id="select-registered-patient" class="form-control" style="margin-bottom: 0.5rem;"></select>
+            </div>
+
+            <div class="form-group">
               <label class="form-label">Patient Record ID</label>
-              <input type="text" id="input-patient-id" class="form-control" value="PT-00124" placeholder="PT-xxxxx">
+              <input type="text" id="input-patient-id" class="form-control" value="PT-00101" placeholder="PT-xxxxx">
             </div>
 
             <div class="form-group">
@@ -593,7 +1265,11 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Eye Side</label>
-                <select id="input-patient-eye" class="form-control">
+                <div class="segmented-eye-picker" style="margin-bottom: 0.35rem;">
+                  <button type="button" class="eye-btn active" id="btn-eye-left" onclick="ScreeningWorkflow.setEyeSide('Left')">Left (OS)</button>
+                  <button type="button" class="eye-btn" id="btn-eye-right" onclick="ScreeningWorkflow.setEyeSide('Right')">Right (OD)</button>
+                </div>
+                <select id="input-patient-eye" class="form-control" style="display: none;">
                   <option value="Left" selected>Left Eye (OS)</option>
                   <option value="Right">Right Eye (OD)</option>
                 </select>
@@ -618,35 +1294,65 @@
                 <span class="step-num" style="font-size: 1.1rem;">02</span> Retinal Fundus Photograph
               </h3>
 
-              <div id="fundus-dropzone" class="fundus-dropzone">
-                <input type="file" id="fundus-file-input" style="display: none;" accept="image/png, image/jpeg">
-                
-                <div id="upload-initial-state">
-                  <div class="stat-icon-wrapper" style="margin: 0 auto 1rem; width: 56px; height: 56px; border-radius: 50%;">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                  </div>
-                  <h4 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Drag & drop fundus image here</h4>
-                  <p class="text-xs text-muted" style="margin-bottom: 1.25rem;">Supported formats: DICOM export, PNG, JPG (Color Fundus 45°-50°)</p>
-                  <button type="button" class="btn btn-secondary btn-sm">Browse Local File</button>
-                </div>
+              <!-- From Uiverse.io by Yaya12085 (Image Upload Feature) -->
+              <div class="uiverse-upload-wrapper">
+                <div class="container uiverse-upload-container fundus-dropzone" id="fundus-dropzone"> 
+                  <!-- Header: Cloud Upload State -->
+                  <div class="header uiverse-upload-header" id="upload-initial-state"> 
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="uiverse-cloud-svg">
+                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                      <g id="SVGRepo_iconCarrier"> 
+                        <path d="M7 10V9C7 6.23858 9.23858 4 12 4C14.7614 4 17 6.23858 17 9V10C19.2091 10 21 11.7909 21 14C21 15.4806 20.1956 16.8084 19 17.5M7 10C4.79086 10 3 11.7909 3 14C3 15.4806 3.8044 16.8084 5 17.5M7 10C7.43285 10 7.84965 10.0688 8.24006 10.1959M12 12V21M12 12L15 15M12 12L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> 
+                      </g>
+                    </svg> 
+                    <p>Browse File to upload!</p>
+                  </div> 
 
-                <div id="upload-preview-state" style="display: none; flex-direction: column; align-items: center; gap: 1rem;">
-                  <div style="width: 220px; height: 220px; border-radius: var(--radius-lg); overflow: hidden; border: 2px solid var(--brand-sky); box-shadow: var(--shadow-md);">
-                    <img id="preview-image" src="" alt="Fundus Preview" style="width: 100%; height: 100%; object-fit: cover;">
+                  <!-- Header: Active Preview State when File or Preset Selected -->
+                  <div class="header uiverse-upload-header uiverse-preview-mode" id="upload-preview-state" style="display: none;">
+                    <div class="uiverse-preview-img-wrap">
+                      <img id="preview-image" src="" alt="Fundus Preview">
+                      <div class="uiverse-preview-overlay">
+                        <span>Click or drop new file to replace</span>
+                      </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 4px;">
+                      <div id="preview-filename" style="font-weight: 700; font-size: 0.88rem; color: var(--text-title);">sample.png</div>
+                      <div id="preview-meta" class="text-xs text-muted" style="font-size: 0.72rem;">224 x 224 PNG • 61 KB</div>
+                    </div>
+                    <span class="badge badge-acceptable" style="font-size: 0.68rem; padding: 2px 8px; margin-top: 4px;">Ready for AI Analysis</span>
                   </div>
-                  <div>
-                    <div id="preview-filename" style="font-weight: 700; font-size: 0.95rem;">sample.png</div>
-                    <div id="preview-meta" class="text-xs text-muted">224 x 224 PNG • 61 KB</div>
-                  </div>
-                  <span class="badge badge-acceptable">Ready for AI Analysis</span>
+
+                  <!-- Footer: File Info & Delete Button -->
+                  <label for="fundus-file-input" class="footer uiverse-upload-footer" id="upload-file-footer-label"> 
+                    <svg fill="currentColor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" class="uiverse-file-icon">
+                      <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                      <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                      <g id="SVGRepo_iconCarrier"><path d="M15.331 6H8.5v20h15V14.154h-8.169z"></path><path d="M18.153 6h-.009v5.342H23.5v-.002z"></path></g>
+                    </svg> 
+                    <p id="upload-status-text">Not selected file</p> 
+                    <span class="uiverse-trash-action" id="btn-clear-upload" title="Remove selected file" onclick="ScreeningWorkflow.clearSelectedFile(event)">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="uiverse-trash-icon">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier"> 
+                          <path d="M5.16565 10.1534C5.07629 8.99181 5.99473 8 7.15975 8H16.8402C18.0053 8 18.9237 8.9918 18.8344 10.1534L18.142 19.1534C18.0619 20.1954 17.193 21 16.1479 21H7.85206C6.80699 21 5.93811 20.1954 5.85795 19.1534L5.16565 10.1534Z" stroke="currentColor" stroke-width="2"></path> 
+                          <path d="M19.5 5H4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path> 
+                          <path d="M10 3C10 2.44772 10.4477 2 11 2H13C13.5523 2 14 2.44772 14 3V5H10V3Z" stroke="currentColor" stroke-width="2"></path> 
+                        </g>
+                      </svg>
+                    </span>
+                  </label> 
+                  <input id="fundus-file-input" type="file" accept="image/png, image/jpeg" style="display: none;"> 
                 </div>
               </div>
             </div>
 
             <div style="margin-top: 2rem; border-top: 1px solid var(--surface-border); padding-top: 1.5rem; display: flex; justify-content: flex-end; gap: 1rem;">
               <button class="btn btn-ghost" onclick="AppRouter.navigate('doctor-dashboard')">Cancel</button>
-              <button id="btn-start-analysis" class="btn btn-primary btn-lg" onclick="ScreeningWorkflow.startAnalysis()" disabled>
-                Run AI Screening & Grad-CAM →
+              <button id="btn-start-analysis" class="uiverse-pop-btn button" onclick="ScreeningWorkflow.startAnalysis()" disabled>
+                Run AI Screening &amp; Grad-CAM &rarr;
               </button>
             </div>
           </div>
@@ -703,24 +1409,82 @@
             <div class="flex items-center gap-3" style="margin-bottom: 0.25rem;">
               <h1 id="res-scr-id" style="font-size: 1.6rem;">SCR-00124</h1>
               <span id="res-status-pill" class="badge badge-warning">Requires Ophthalmologist Review</span>
-              <span id="res-quality-badge" class="badge badge-acceptable">● Quality Passed</span>
+              <span id="res-priority-badge" class="badge badge-danger">Urgent Priority</span>
+              <span id="res-quality-badge" class="badge badge-acceptable">● Image Suitable</span>
             </div>
-            <div id="res-meta" class="text-xs text-muted">Eleanor Vance (PT-00124) • 62 yrs • Left Eye • 21 Sep 2026</div>
+            <div id="res-meta" class="text-xs text-muted">Eleanor Vance (PT-00124) • 62 yrs • Left Eye • 21 Sep 2026 • Attending: Dr. Shreya Deshmukh, MD</div>
           </div>
           <div class="flex gap-2">
-            <button class="btn btn-secondary btn-sm" onclick="window.print()">
+            <button class="btn btn-secondary btn-sm" onclick="AppRouter.navigate('screening-details'); setTimeout(() => window.print(), 350);">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
               Print Report
             </button>
             <button class="btn btn-primary btn-sm" onclick="AppRouter.navigate('screening-details')">
-              Formal Diagnostic Sheet
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Certified Diagnostic Report
             </button>
           </div>
         </div>
 
+        <!-- 3D vs 2D Mode & Annotation Studio Switcher Bar -->
+        <div class="result-view-toggle-bar">
+          <div class="flex items-center gap-2">
+            <button class="res-view-btn active" id="btn-toggle-2d" onclick="ScreeningWorkflow.setResultMode('2d')" style="display: inline-flex; align-items: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>2D Fundus &amp; Grad-CAM</span>
+            </button>
+            <button class="res-view-btn" id="btn-toggle-3d" onclick="ScreeningWorkflow.setResultMode('3d')" style="display: inline-flex; align-items: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>3D Retinal Bowl View</span>
+            </button>
+            <button class="res-view-btn" id="btn-toggle-annotate" onclick="if(window.RetinalAnnotationStudio) RetinalAnnotationStudio.toggle()" style="display: inline-flex; align-items: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Retinal Lesions Markup (<span id="annotation-counter-badge">0 pinned</span>)</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-muted">Clinical Workflow Stage:</span>
+            <span class="badge badge-info" style="font-size: 0.72rem;">Ophthalmologist Review</span>
+          </div>
+        </div>
+
+        <!-- Quality Alert Banner -->
+        <div id="res-quality-alert-banner" class="card" style="display: none; background: #FEF2F2; border-color: #FECACA; margin-bottom: 1.5rem;">
+          <div class="flex items-center gap-3">
+            <div style="background: #FEE2E2; color: #DC2626; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">▲</div>
+            <div>
+              <h4 style="color: #991B1B; font-size: 1.05rem; margin-bottom: 0.25rem;">Technician Acquisition Advisory</h4>
+              <p id="res-quality-issues-text" class="text-xs" style="color: #B91C1C; line-height: 1.5;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Retinal Bowl Full Hemisphere Container (Hidden by default, shown in 3D mode) -->
+        <div id="res-3d-bowl-wrapper" class="retinal-bowl-card" style="display: none; margin-bottom: 1.5rem;">
+          <div class="flex items-center justify-between" style="margin-bottom: 0.75rem;">
+            <div>
+              <h3 style="font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>3D Anatomical Retinal Bowl Projection</span>
+              </h3>
+              <p class="text-xs text-muted">Fundus image projected onto true spherical posterior concavity with vascular depth shading</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="badge badge-acceptable text-xs">WebGL 3D GPU Accelerated</span>
+              <button class="btn btn-secondary btn-sm" onclick="if(window.RetinalBowl3D) RetinalBowl3D.resetCamera()">Reset Camera</button>
+            </div>
+          </div>
+          <div id="retinal-bowl-3d-container" style="width: 100%; height: 480px; border-radius: var(--radius-md); overflow: hidden; background: #030712; position: relative;"></div>
+          <div class="retinal-bowl-hints">
+            <span><strong>Left Click + Drag</strong>: Rotate Eye Concavity</span>
+            <span><strong>Scroll Wheel</strong>: Zoom into Fovea / Optic Disc</span>
+            <span><strong>Right Click + Drag</strong>: Pan Retinal Field</span>
+          </div>
+        </div>
+
         <!-- 2-Column Clinical Layout -->
-        <div class="result-layout-grid">
-          <!-- Left: Explainable AI & Grad-CAM Canvas -->
+        <div class="result-layout-grid" id="res-normal-layout">
+          <!-- Left: Explainable AI & Grad-CAM Canvas + Annotation Studio -->
           <div class="result-viewer-card">
             <div class="flex items-center justify-between" style="margin-bottom: 1rem;">
               <h3 style="font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
@@ -733,8 +1497,31 @@
               </div>
             </div>
 
-            <div class="canvas-viewport">
+            <!-- Annotation Studio Control Strip -->
+            <div id="annotation-studio-toolbar" class="annotation-studio-bar" style="display: none;">
+              <div class="flex items-center gap-2" style="flex-wrap: wrap;">
+                <span class="text-xs font-bold" style="color: #6154D9;">LESION:</span>
+                <select id="sel-lesion-type" class="form-control" style="font-size: 0.8rem; padding: 0.2rem 0.5rem; width: auto;">
+                  <option value="microaneurysm">Microaneurysm (Red Dot)</option>
+                  <option value="hemorrhage">Retinal Hemorrhage (Flame/Blot)</option>
+                  <option value="hard_exudate">Hard Exudate (Lipid Deposit)</option>
+                  <option value="drusen">Drusen (Basal Laminar)</option>
+                  <option value="cotton_wool">Cotton Wool Spot (Nerve Infarct)</option>
+                  <option value="cup_notch">Optic Cup Notch / Thinning</option>
+                  <option value="neovascularization">Neovascularization</option>
+                </select>
+                <input type="text" id="input-lesion-notes" class="form-control" placeholder="Clinical note..." style="font-size: 0.8rem; padding: 0.2rem 0.5rem; width: 150px;">
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-muted" style="font-style: italic;">Click fundus photo to drop lesion pin</span>
+                <button class="btn btn-xs btn-secondary" onclick="if(window.RetinalAnnotationStudio) RetinalAnnotationStudio.clearAll()">Clear Pins</button>
+              </div>
+            </div>
+
+            <!-- Fundus Canvas Viewport with Overlay Pins Layer -->
+            <div class="canvas-viewport" id="fundus-viewport-wrap" style="position: relative;">
               <canvas id="gradcam-canvas"></canvas>
+              <div id="annotation-pins-layer" class="annotation-pins-overlay"></div>
             </div>
 
             <div class="gradcam-controls">
@@ -749,32 +1536,154 @@
               </div>
             </div>
 
-            <p class="text-xs text-muted" style="margin-top: 0.85rem; line-height: 1.5;">
-              <strong>Interpretation Note:</strong> Highlighted warm color zones (red/orange) represent the precise pixel clusters in the convolutional feature maps that exerted maximal gradient influence on the model's positive classification.
-            </p>
+            <!-- Retinal Annotations Ledger -->
+            <div id="res-annotations-ledger" class="card" style="margin-top: 1rem; padding: 0.85rem; background: #F8FAFC; border: 1px solid var(--surface-border);">
+              <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
+                <h4 style="font-size: 0.9rem; color: #0F172A; display: flex; align-items: center; gap: 0.4rem;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Clinician Retinal Annotations Ledger</span>
+                </h4>
+                <span id="ledger-pin-count" class="badge badge-info text-xs">0 Markings Recorded</span>
+              </div>
+              <div id="ledger-pins-list" style="font-size: 0.78rem; color: var(--text-muted); max-height: 120px; overflow-y: auto;">
+                No manual lesion annotations added yet. Toggle "Retinal Lesions Markup" above to mark specific vascular findings.
+              </div>
+            </div>
+
+            <!-- "Why This Result?" Attribution Panel -->
+            <div id="res-why-this-result-panel" class="card" style="margin-top: 1rem; background: #F8FAFC; border: 1px solid var(--surface-border); padding: 1rem;">
+              <h4 style="font-size: 0.95rem; color: var(--brand-royal); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Why This Result? (Attribution Explanation)
+              </h4>
+              <div id="res-why-explanation-content" class="text-xs text-muted" style="line-height: 1.5;">
+                The highlighted warm regions indicate anatomical visual features in the convolutional feature maps that contributed to the model's screening decision.
+              </div>
+            </div>
           </div>
 
-          <!-- Right: Multi-Label Probability Scores & Clinical Findings -->
+          <!-- Right: Multi-Label Probabilities & Ophthalmologist Review Workbench -->
           <div>
-            <div class="card" style="margin-bottom: 1.5rem;">
+            <div class="card" style="margin-bottom: 1.25rem;">
               <div class="flex items-center justify-between" style="margin-bottom: 1rem;">
                 <h3 style="font-size: 1.1rem;">Multi-Label Probabilities</h3>
                 <span class="text-xs text-muted">Independent Sigmoid Outputs</span>
               </div>
-              
               <div id="res-prob-bars"></div>
             </div>
 
-            <!-- Clinical Recommendation Card -->
-            <div class="card" style="background: #FFFDF9; border-color: #FED7AA;">
+            <!-- Dynamic Prediction Matrix Table -->
+            <div class="card" style="margin-bottom: 1.25rem;">
+              <div class="flex items-center justify-between" style="margin-bottom: 0.75rem;">
+                <h4 style="font-size: 0.95rem;">Dynamic Prediction Matrix</h4>
+                <span class="badge badge-info text-xs">Model Output Matrix</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table" style="font-size: 0.8rem;">
+                  <thead>
+                    <tr>
+                      <th>Disease Category</th>
+                      <th>Model Score</th>
+                      <th>Threshold</th>
+                      <th>Decision</th>
+                      <th>3D Anatomy</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="res-prediction-matrix-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- OPHTHALMOLOGIST REVIEW & REPORT SIGN-OFF WORKBENCH -->
+            <div class="card review-workbench-card" style="border: 2px solid #6154D9; background: #FFFFFF; box-shadow: 0 4px 16px rgba(97, 84, 217, 0.08);">
+              <div class="flex items-center justify-between" style="margin-bottom: 0.85rem; border-bottom: 1px solid #E0F2FE; padding-bottom: 0.65rem;">
+                <div class="flex items-center gap-2">
+                  <div class="avatar-badge-sm" style="background: linear-gradient(135deg, #6154D9, #0D9488); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.78rem;">SD</div>
+                  <div>
+                    <h4 style="font-size: 0.98rem; color: #0F172A; margin: 0;">Ophthalmologist Clinical Workbench</h4>
+                    <span class="text-xs text-muted">Reviewing Specialist: <strong>Dr. Shreya Deshmukh, MD</strong></span>
+                  </div>
+                </div>
+                <span id="review-status-tag" class="badge badge-warning text-xs">Awaiting Sign-Off</span>
+              </div>
+
+              <!-- Agreement Decision Selector -->
+              <div style="margin-bottom: 1rem;">
+                <label class="form-label" style="font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 0.4rem;">AI Finding Agreement Assessment</label>
+                <div class="decision-button-group">
+                  <button type="button" class="decision-btn active" id="btn-decision-agree" onclick="ScreeningWorkflow.setReviewDecision('AGREED')" style="display: inline-flex; align-items: center; gap: 5px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Confirm AI Finding</span>
+                  </button>
+                  <button type="button" class="decision-btn" id="btn-decision-disagree" onclick="ScreeningWorkflow.setReviewDecision('DISAGREED')" style="display: inline-flex; align-items: center; gap: 5px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <span>Disagree (False Positive)</span>
+                  </button>
+                  <button type="button" class="decision-btn" id="btn-decision-uncertain" onclick="ScreeningWorkflow.setReviewDecision('UNCERTAIN')" style="display: inline-flex; align-items: center; gap: 5px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>Equivocal / Need OCT</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Follow-Up Recommendation -->
+              <div style="margin-bottom: 1rem;">
+                <label class="form-label" style="font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 0.4rem;">Clinical Follow-Up Management Recommendation</label>
+                <select id="sel-followup-recommendation" class="form-control" style="font-size: 0.82rem;">
+                  <option value="routine_12m">Routine Annual Screening (12 Months)</option>
+                  <option value="dilated_6m">Dilated Retinal Exam in 6 Months</option>
+                  <option value="urgent_retina_2w" selected>Urgent Vitreoretinal Specialist Referral (Within 2 Weeks)</option>
+                  <option value="macular_oct">High-Resolution Macular OCT Scan Required</option>
+                  <option value="angiography_ffa">Fluorescein Angiography (FFA) Recommended</option>
+                </select>
+              </div>
+
+              <!-- Clinical Notes & Impressions -->
+              <div style="margin-bottom: 1rem;">
+                <label class="form-label" style="font-size: 0.78rem; font-weight: 700; color: #334155; margin-bottom: 0.4rem;">Ophthalmologist Clinical Impression &amp; Orders</label>
+                <textarea id="tx-review-notes" class="form-control" rows="2" style="font-size: 0.82rem; line-height: 1.45;" placeholder="Enter clinical observations, vascular features verified, and patient instructions..."></textarea>
+              </div>
+
+              <!-- Specialist Referral Button & Modal Trigger -->
+              <div class="flex items-center justify-between" style="margin-bottom: 1rem; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 0.65rem 0.85rem;">
+                <div>
+                  <div class="text-xs font-bold" style="color: #0F172A;">Specialist Clinic Referral</div>
+                  <div class="text-xs text-muted" id="current-referral-summary">No active referral dispatched</div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="AppRouter.openReferralModal()" style="font-size: 0.75rem; padding: 0.25rem 0.65rem; display: inline-flex; align-items: center; gap: 5px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                  <span>Dispatch Referral</span>
+                </button>
+              </div>
+
+              <!-- Electronic Sign-Off CTA -->
+              <div style="border-top: 1px solid #E2E8F0; padding-top: 1rem;">
+                <button type="button" class="btn btn-primary" id="btn-sign-report" onclick="ScreeningWorkflow.signAndApproveCase()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: linear-gradient(135deg, #6154D9, #0D9488); border: none; font-weight: 700;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  Approve &amp; Electronically Sign Report
+                </button>
+                <div id="signed-verification-block" style="display: none; margin-top: 0.75rem; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: var(--radius-md); padding: 0.65rem; text-align: center;">
+                  <div class="text-xs font-bold" style="color: #065F46;">Verified: Electronically signed by Dr. Shreya Deshmukh, MD</div>
+                  <div class="text-xs text-muted" id="verification-hash-label" style="font-family: monospace; font-size: 0.7rem; margin-top: 0.2rem;">HASH: #OCC-7F4A-91C0-E3B2</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Clinical Recommendation & Navigation -->
+            <div class="card" style="margin-top: 1.25rem; background: #FFFDF9; border-color: #FED7AA;">
               <h4 style="font-size: 0.95rem; color: #9A3412; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                 AI Clinical Screening Interpretation
               </h4>
               <p id="res-interpretation-text" class="text-xs" style="color: #7C2D12; line-height: 1.6; margin-bottom: 1rem;"></p>
-              <div class="flex gap-2">
+              <div class="flex gap-2" style="flex-wrap: wrap;">
+                <button class="btn btn-primary btn-sm" id="btn-launch-3d-lab" onclick="ScreeningWorkflow.inspectIn3D(ScreeningWorkflow.currentData?.apiResult?.summary?.primary_result || 'Normal')" style="display: inline-flex; align-items: center; gap: 0.35rem; background: linear-gradient(135deg, #6154D9, #0D9488); border: none;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <span>Launch in 3D Eye Lab</span>
+                </button>
                 <button class="btn btn-secondary btn-sm" onclick="AppRouter.navigate('screening-history')">Save to Patient Record</button>
-                <button class="btn btn-primary btn-sm" onclick="AppRouter.navigate('new-screening')">+ Screen Another Image</button>
+                <button class="btn btn-secondary btn-sm" onclick="AppRouter.navigate('new-screening')">+ Screen Another Image</button>
               </div>
             </div>
           </div>
@@ -783,59 +1692,227 @@
 
 
       <!-- =========================================================
-           VIEW 7: SCREENING HISTORY
+           VIEW 7: SCREENING HISTORY (CLINICAL REDESIGN)
       ========================================================== -->
       <main id="view-screening-history" class="app-view-page page-container" style="display: none;">
-        <div class="flex items-center justify-between" style="margin-bottom: 2rem;">
+        <!-- Page Header -->
+        <div class="clinical-page-header">
           <div>
-            <h1 style="font-size: 1.85rem; margin-bottom: 0.25rem;">Clinical Screening History</h1>
-            <p class="text-sm text-muted">Audit log and archive of all retinal fundus examinations performed in the department.</p>
+            <div class="clinical-dept-pill">
+              <span class="clinical-pulse-dot"></span>
+              <span>RETINAL IMAGING ARCHIVE &bull; Ophthalmic Audit Repository &bull; SaMD Class-II</span>
+            </div>
+            <h1 class="clinical-page-title">Clinical Screening History</h1>
+            <p class="clinical-page-desc">Comprehensive audit log and archive of all retinal fundus examinations performed across clinical departments.</p>
           </div>
-          <a href="#new-screening" class="btn btn-primary">+ New Screening</a>
-        </div>
-
-        <!-- Filter & Search Bar -->
-        <div class="card" style="margin-bottom: 1.5rem; padding: 1rem 1.5rem;">
-          <div class="flex items-center justify-between gap-4">
-            <div class="search-input-group" style="flex: 1;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" class="form-control" placeholder="Search patient name, ID, or screening reference...">
-            </div>
-            <div class="flex gap-3">
-              <select class="form-control" style="width: auto;">
-                <option>All Pathologies</option>
-                <option>Diabetic Retinopathy</option>
-                <option>Glaucoma</option>
-                <option>Cataract</option>
-                <option>AMD</option>
-                <option>Hypertension</option>
-                <option>Normal</option>
-              </select>
-              <select class="form-control" style="width: auto;">
-                <option>All Statuses</option>
-                <option>Requires Review</option>
-                <option>Reviewed</option>
-              </select>
-            </div>
+          <div class="clinical-header-actions">
+            <a href="#new-screening" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; padding: 0.55rem 1.15rem; box-shadow: 0 2px 4px rgba(62, 46, 209, 0.2);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>+ New Screening</span>
+            </a>
           </div>
         </div>
 
-        <!-- Table -->
-        <div class="table-responsive">
-          <table class="clinical-table">
-            <thead>
-              <tr>
-                <th>Screening ID</th>
-                <th>Patient Details</th>
-                <th>Date</th>
-                <th>Eye</th>
-                <th>Findings</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="history-table-body"></tbody>
-          </table>
+        <!-- Contextual Summary Strip (From Uiverse.io - History Activity Cards) -->
+        <div class="clinical-kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 1.5rem;">
+          <!-- Card 1: Archived Screenings -->
+          <div class="uiverse-history-card card card-archive">
+            <div class="img-section">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 8v13H3V8" stroke="#FFFFFF"/>
+                <path d="M1 3h22v5H1z" stroke="#FFFFFF"/>
+                <path d="M10 12h4" stroke="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="card-desc">
+              <div class="card-header">
+                <div class="card-title">Archived Screenings</div>
+                <div class="card-menu">
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                </div>
+              </div>
+              <div class="card-time" id="history-kpi-total">140</div>
+              <p class="recent">Complete Records &bull; All Time</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Awaiting MD Review -->
+          <div class="uiverse-history-card card card-pending">
+            <div class="img-section">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" stroke="#FFFFFF"/>
+                <path d="M12 6v6l4 2" stroke="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="card-desc">
+              <div class="card-header">
+                <div class="card-title">Awaiting MD Review</div>
+                <div class="card-menu">
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                </div>
+              </div>
+              <div class="card-time" id="history-kpi-pending">11</div>
+              <p class="recent">Pending Sign-off &bull; Needs Signature</p>
+            </div>
+          </div>
+
+          <!-- Card 3: Verified & Signed -->
+          <div class="uiverse-history-card card card-certified">
+            <div class="img-section">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#FFFFFF"/>
+                <polyline points="9 12 11 14 15 10" stroke="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="card-desc">
+              <div class="card-header">
+                <div class="card-title">Verified &amp; Signed</div>
+                <div class="card-menu">
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                </div>
+              </div>
+              <div class="card-time" id="history-kpi-approved">129</div>
+              <p class="recent">92.1% Certified &bull; Locked</p>
+            </div>
+          </div>
+
+          <!-- Card 4: Image Quality Pass -->
+          <div class="uiverse-history-card card card-quality">
+            <div class="img-section">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" stroke="#FFFFFF"/>
+                <path d="m4.93 4.93 4.24 4.24" stroke="#FFFFFF"/>
+                <path d="m14.83 9.17 4.24-4.24" stroke="#FFFFFF"/>
+                <path d="m14.83 14.83 4.24 4.24" stroke="#FFFFFF"/>
+                <path d="m9.17 14.83-4.24 4.24" stroke="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="card-desc">
+              <div class="card-header">
+                <div class="card-title">Image Quality Pass</div>
+                <div class="card-menu">
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                </div>
+              </div>
+              <div class="card-time" id="history-kpi-quality">97.8%</div>
+              <p class="recent">Acceptable &bull; Clean</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="clinical-toolbar-card">
+          <div class="clinical-toolbar-grid">
+            <!-- Search field -->
+            <div class="uiverse-search-bar" style="min-width: 280px; flex: 1.5;">
+              <div class="uiverse-search-icon-box">
+                <svg viewBox="0 0 20 20" aria-hidden="true" class="uiverse-search-svg">
+                  <path d="M16.72 17.78a.75.75 0 1 0 1.06-1.06l-1.06 1.06ZM9 14.5A5.5 5.5 0 0 1 3.5 9H2a7 7 0 0 0 7 7v-1.5ZM3.5 9A5.5 5.5 0 0 1 9 3.5V2a7 7 0 0 0-7 7h1.5ZM9 3.5A5.5 5.5 0 0 1 14.5 9H16a7 7 0 0 0-7-7v1.5Zm3.89 10.45 3.83 3.83 1.06-1.06-3.83-3.83-1.06 1.06ZM14.5 9a5.48 5.48 0 0 1-1.61 3.89l1.06 1.06A6.98 6.98 0 0 0 16 9h-1.5Zm-1.61 3.89A5.48 5.48 0 0 1 9 14.5V16a6.98 6.98 0 0 0 4.95-2.05l-1.06-1.06Z"></path>
+                </svg>
+              </div>
+              <input type="text" id="history-search-input" class="uiverse-search-input" placeholder="Search Case ID, patient name, MRN, or pathology..." oninput="AppRouter.filterHistoryTable()">
+              <button type="button" class="uiverse-search-btn" onclick="AppRouter.filterHistoryTable()">Search</button>
+            </div>
+
+            <!-- Pathology Filter -->
+            <div style="flex: 1; min-width: 170px;">
+              <select id="history-filter-pathology" class="clinical-select" onchange="AppRouter.filterHistoryTable()">
+                <option value="all">All Pathologies</option>
+                <option value="Diabetes">Diabetic Retinopathy</option>
+                <option value="Glaucoma">Glaucoma</option>
+                <option value="Cataract">Cataract</option>
+                <option value="AMD">AMD</option>
+                <option value="Hypertension">Hypertension</option>
+                <option value="Normal">Normal Fundus</option>
+              </select>
+            </div>
+
+            <!-- Status Filter -->
+            <div style="flex: 1; min-width: 150px;">
+              <select id="history-filter-status" class="clinical-select" onchange="AppRouter.filterHistoryTable()">
+                <option value="all">All Statuses</option>
+                <option value="Requires Review">Requires Review</option>
+                <option value="Reviewed">Reviewed &amp; Signed</option>
+              </select>
+            </div>
+
+            <!-- Eye Laterality Filter -->
+            <div style="flex: 0.9; min-width: 130px;">
+              <select id="history-filter-eye" class="clinical-select" onchange="AppRouter.filterHistoryTable()">
+                <option value="all">All Eyes</option>
+                <option value="Left">Left Eye (OS)</option>
+                <option value="Right">Right Eye (OD)</option>
+              </select>
+            </div>
+
+            <!-- Priority Filter -->
+            <div style="flex: 1; min-width: 140px;">
+              <select id="history-filter-priority" class="clinical-select" onchange="AppRouter.filterHistoryTable()">
+                <option value="all">All Priorities</option>
+                <option value="urgent">Urgent (&lt;4h SLA)</option>
+                <option value="high">High (Same-Day)</option>
+                <option value="routine">Routine</option>
+              </select>
+            </div>
+
+            <!-- Reset Button -->
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-history-reset-filters" onclick="AppRouter.resetHistoryFilters()" style="display: inline-flex; align-items: center; gap: 4px; padding: 0.5rem 0.85rem; height: 38px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master History Table Card -->
+        <div class="card" style="margin-bottom: 1.5rem; padding: 0; overflow: hidden; border: 1px solid var(--surface-border);">
+          <div class="table-responsive">
+            <table class="table-clinical-modern">
+              <thead>
+                <tr>
+                  <th style="width: 120px;">Screening ID</th>
+                  <th style="min-width: 180px;">Patient Details</th>
+                  <th style="width: 130px;">Date &amp; Time</th>
+                  <th style="width: 100px;">Eye</th>
+                  <th style="min-width: 200px;">AI Diagnostic Findings</th>
+                  <th style="width: 110px;">Image Quality</th>
+                  <th style="width: 120px;">Priority SLA</th>
+                  <th style="width: 140px;">Review Status</th>
+                  <th style="text-align: right; width: 110px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Working Pagination Footer -->
+          <div class="clinical-pagination-bar">
+            <div class="pagination-info" id="history-pagination-info">
+              Showing 1 to 10 of 140 screening records
+            </div>
+            <div class="pagination-controls" id="history-pagination-controls">
+              <button class="btn-page" id="btn-history-prev" onclick="AppRouter.prevHistoryPage()">Previous</button>
+              <div class="page-numbers" id="history-page-numbers"></div>
+              <button class="btn-page" id="btn-history-next" onclick="AppRouter.nextHistoryPage()">Next</button>
+            </div>
+            <div class="pagination-size">
+              <span>Per page:</span>
+              <select id="history-page-size" onchange="AppRouter.changeHistoryPageSize(this.value)" class="clinical-select" style="padding: 0.25rem 0.5rem; height: 32px; font-size: 0.78rem;">
+                <option value="10" selected>10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+            </div>
+          </div>
         </div>
       </main>
 
@@ -848,79 +1925,125 @@
           <a href="#screening-history" class="btn btn-ghost btn-sm">← Back to History</a>
           <div class="flex gap-2">
             <button class="btn btn-secondary btn-sm" onclick="window.print()">Download / Print PDF</button>
-            <button class="btn btn-primary btn-sm" onclick="alert('Report officially stamped and signed into electronic health record.')">Sign & Approve Record</button>
+            <button id="btn-rep-sign-approve" class="btn btn-primary btn-sm" onclick="ScreeningWorkflow.signCurrentReport()">Sign & Approve Record</button>
           </div>
         </div>
 
-        <div class="card" style="max-width: 850px; margin: 0 auto; padding: 2.5rem;">
-          <!-- Hospital Header -->
-          <div class="flex items-center justify-between" style="border-bottom: 2px solid var(--brand-royal); padding-bottom: 1.25rem; margin-bottom: 1.75rem;">
-            <div>
-              <h2 style="color: var(--brand-deep); font-size: 1.6rem;">Occulus Eye Institute</h2>
-              <div class="text-xs text-muted">Department of Vitreoretinal Ophthalmology • Diagnostic AI Screening Unit</div>
+        <div class="card report-document-card" style="max-width: 900px; margin: 0 auto; padding: 2.75rem; position: relative; background: #FFFFFF;">
+          <!-- Official Occulus Clinical Header -->
+          <div class="report-header-banner">
+            <div class="report-brand-col">
+              <div class="flex items-center gap-3" style="margin-bottom: 0.6rem;">
+                <img src="assets/occulus_navbar_logo.png" alt="OCCULUS" class="report-brand-logo-img">
+                <span class="report-accreditation-pill">CERTIFIED SaMD LEVEL-II</span>
+              </div>
+              <div class="report-institute-title">OCCULUS EYE INSTITUTE &amp; DIAGNOSTIC CLINIC</div>
+              <div class="report-institute-sub">Department of Vitreoretinal Ophthalmology • Deep AI Retinal Screening Division</div>
             </div>
-            <div class="text-right">
-              <div class="text-xs text-muted">REPORT REFERENCE</div>
-              <div id="rep-id" style="font-weight: 800; font-size: 1.2rem; color: var(--brand-royal);">SCR-00128</div>
+            <div class="report-meta-col">
+              <div class="report-stamp-box">
+                <div class="report-stamp-title">OFFICIAL AI REPORT</div>
+                <div id="rep-id" class="report-stamp-id">SCR-00128</div>
+                <div class="report-stamp-ver">Engine: Occulus ConvNeXt-Tiny V2</div>
+                <div id="rep-stamp-hash" class="report-stamp-hash">Audit Hash: #OCC-88F4-2026</div>
+              </div>
             </div>
           </div>
+          
+          <!-- Gradient Brand Accent Line -->
+          <div class="report-accent-line"></div>
 
           <!-- Demographics Grid -->
-          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; background: #F8FAFC; padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.75rem; border: 1px solid var(--surface-border);">
-            <div>
-              <div class="text-xs text-muted">PATIENT</div>
-              <div id="rep-patient" style="font-weight: 700;">Eleanor Vance (PT-00124)</div>
+          <div class="report-demographics-grid">
+            <div class="report-demo-cell">
+              <div class="text-xs text-muted" style="letter-spacing: 0.05em; font-weight: 600;">PATIENT</div>
+              <div id="rep-patient" style="font-weight: 700; color: #0F172A; font-size: 0.95rem;">Eleanor Vance (PT-00124)</div>
             </div>
-            <div>
-              <div class="text-xs text-muted">DATE & TIME</div>
-              <div id="rep-date" style="font-weight: 700;">21 Sep 2026</div>
+            <div class="report-demo-cell">
+              <div class="text-xs text-muted" style="letter-spacing: 0.05em; font-weight: 600;">DATE &amp; TIME</div>
+              <div id="rep-date" style="font-weight: 700; color: #0F172A; font-size: 0.95rem;">07 Oct 2026</div>
             </div>
-            <div>
-              <div class="text-xs text-muted">EXAMINATION</div>
-              <div id="rep-eye" style="font-weight: 700;">Left Eye Fundus (OS)</div>
+            <div class="report-demo-cell">
+              <div class="text-xs text-muted" style="letter-spacing: 0.05em; font-weight: 600;">EXAMINATION</div>
+              <div id="rep-eye" style="font-weight: 700; color: #0F172A; font-size: 0.95rem;">Left Eye Fundus (OS)</div>
             </div>
-            <div>
-              <div class="text-xs text-muted">STATUS</div>
+            <div class="report-demo-cell">
+              <div class="text-xs text-muted" style="letter-spacing: 0.05em; font-weight: 600;">STATUS</div>
               <div id="rep-status"><span class="badge badge-warning">Requires Review</span></div>
             </div>
           </div>
 
           <!-- Images & Findings Breakdown -->
-          <div style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 2rem; margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 2rem; margin-bottom: 2rem; align-items: start;">
             <div>
-              <div class="text-xs font-semibold text-muted" style="margin-bottom: 0.5rem;">EXAMINED FUNDUS PHOTOGRAPH</div>
-              <img id="rep-img" src="assets/samples/sample_diabetes.png" alt="Examined Fundus" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--surface-border);">
+              <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
+                <span class="text-xs font-semibold text-muted" style="letter-spacing: 0.05em;">EXAMINED FUNDUS PHOTOGRAPH</span>
+                <span class="text-xs font-semibold" style="color: #6154D9;">320x320 CLAHE</span>
+              </div>
+              <div style="position: relative; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--surface-border); box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                <img id="rep-img" src="assets/samples/sample_diabetes.png" alt="Examined Fundus" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block;">
+                <div class="report-img-badge">OCCULUS VISION CORE</div>
+              </div>
             </div>
             <div>
-              <div class="text-xs font-semibold text-muted" style="margin-bottom: 0.5rem;">PRIMARY AI OBSERVATIONS</div>
-              <div id="rep-findings" style="font-size: 1.15rem; font-weight: 800; color: #DC2626; margin-bottom: 1rem;">
+              <div class="text-xs font-semibold text-muted" style="margin-bottom: 0.5rem; letter-spacing: 0.05em;">PRIMARY AI OBSERVATIONS</div>
+              <div id="rep-findings" style="font-size: 1.2rem; font-weight: 800; color: #DC2626; margin-bottom: 0.75rem; font-family: 'Plus Jakarta Sans', sans-serif;">
                 Diabetic Retinopathy (93% probability)
               </div>
-              <p class="text-sm text-body" style="line-height: 1.6; margin-bottom: 1.5rem;">
-                Examination of the left fundus reveals non-proliferative diabetic retinopathy features including microaneurysms, dot hemorrhages, and focal lipid exudates near the superior temporal arcade.
+              <p class="text-sm text-body" style="line-height: 1.6; margin-bottom: 1.25rem;">
+                Automated multi-label screening of the fundus reveals hallmark vascular abnormalities consistent with diabetic retinal involvement, including microvascular leakages, dot hemorrhages, and focal lipid exudates near the temporal arcade.
               </p>
-              <div style="background: #FAFCFF; border: 1px solid var(--brand-border-blue); border-radius: var(--radius-md); padding: 1rem;">
-                <div class="text-xs font-bold text-brand" style="margin-bottom: 0.35rem;">Image Quality Verification</div>
-                <div class="text-xs text-muted">● Passed Laplacian sharpness test (Score: 188.4) • Illumination: 114.2 (Adequate) • Retinal field fully visualized without obscuring media opacity.</div>
+              
+              <div style="background: #ECEAFA; border: 1px solid #C9C4F2; border-radius: var(--radius-md); padding: 0.85rem 1rem; margin-bottom: 1rem;">
+                <div class="text-xs font-bold" style="color: #0369A1; margin-bottom: 0.25rem; display: flex; items-center; gap: 0.4rem;">
+                  <span>●</span> OCCULUS Quality Gate Verification
+                </div>
+                <div class="text-xs text-muted" style="line-height: 1.45;">Passed Laplacian sharpness test (Score: 188.4) • Illumination: 114.2 (Adequate) • Contrast &amp; macular field validated.</div>
+              </div>
+
+              <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 0.85rem 1rem;">
+                <div class="text-xs font-bold" style="color: #334155; margin-bottom: 0.25rem;">Explainable AI Spatial Localization</div>
+                <div class="text-xs text-muted" style="line-height: 1.45;">Convolutional backpropagation attention highlights focal vessel regions with high confidence gradient alignment.</div>
               </div>
             </div>
           </div>
 
           <!-- Attending Doctor Review Notes -->
           <div style="margin-bottom: 2rem;">
-            <label class="form-label">Attending Ophthalmologist Notes & Management Plan</label>
-            <textarea class="form-control" rows="3">Confirmed mild-to-moderate NPDR lesions. Order macular OCT scan to evaluate possible subclinical macular edema. Patient scheduled for 3-month follow-up.</textarea>
+            <label class="form-label" style="font-weight: 700; color: #0F172A; font-size: 0.85rem;">Attending Ophthalmologist Clinical Assessment &amp; Management Plan</label>
+            <textarea id="rep-doctor-notes" class="form-control" rows="3" style="font-size: 0.88rem; line-height: 1.5;">Confirmed mild-to-moderate NPDR lesions. Order macular OCT scan to evaluate possible subclinical macular edema. Patient scheduled for 3-month comprehensive dilated examination.</textarea>
           </div>
 
-          <!-- Signature Block -->
-          <div class="flex items-center justify-between" style="border-top: 1px solid var(--surface-border); padding-top: 1.5rem;">
+          <!-- Signature & Certification Stamp Block -->
+          <div class="report-signature-row">
             <div>
-              <div style="font-weight: 700;">Dr. Sarah Jenkins, MD</div>
+              <div id="rep-reviewer-name" style="font-weight: 700; color: #0F172A; font-size: 0.95rem;">Dr. Shreya Deshmukh, MD</div>
               <div class="text-xs text-muted">Consultant Ophthalmologist • License #OPH-88412</div>
+              <div class="text-xs" style="color: #0077EE; font-weight: 600; margin-top: 0.25rem;">Electronically Verified at Occulus Clinical Terminal</div>
             </div>
+
+            <!-- Official Stamp -->
+            <div class="report-stamp-center">
+              <img src="assets/occulus_certified_stamp.png" alt="OCCULUS Certified Stamp" class="report-certified-stamp-img">
+            </div>
+
             <div class="text-right">
-              <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.75rem; color: var(--brand-royal);">S. Jenkins, MD</div>
+              <div style="font-family: 'Brush Script MT', cursive, sans-serif; font-size: 1.85rem; color: #0077EE;">S. Deshmukh, MD</div>
               <div class="text-xs text-muted">Digital Clinical Verification Signature</div>
+              <div id="rep-signature-hash" class="text-xs" style="color: #64748B; font-family: monospace; margin-top: 0.2rem;">HASH: 7F4A-91C0-E3B2</div>
+            </div>
+          </div>
+
+          <!-- Bottom Official OCCULUS Security Audit Strip -->
+          <div class="report-audit-strip">
+            <div class="flex items-center gap-2">
+              <img src="assets/occulus_symbol.png" alt="OCCULUS" style="width: 22px; height: auto;">
+              <div class="text-xs" style="color: #475569;">
+                <strong>OCCULUS AI Retinal Screening System</strong> • Version 2.4.0 (ISO 13485 Compliant SaMD Protocol)
+              </div>
+            </div>
+            <div id="rep-verify-url" class="text-xs font-semibold" style="color: #6154D9; font-family: monospace;">
+              VERIFY: occulus.health/v/SCR-00128
             </div>
           </div>
         </div>
@@ -928,32 +2051,140 @@
 
 
       <!-- =========================================================
-           VIEW 9: PATIENT RECORDS
+           VIEW 9: PATIENT RECORDS (CLINICAL REDESIGN)
       ========================================================== -->
       <main id="view-patient-records" class="app-view-page page-container" style="display: none;">
-        <div class="flex items-center justify-between" style="margin-bottom: 2rem;">
+        <!-- Page Header -->
+        <div class="clinical-page-header">
           <div>
-            <h1 style="font-size: 1.85rem; margin-bottom: 0.25rem;">Patient Medical Directory</h1>
-            <p class="text-sm text-muted">Search, inspect and track individual patient retinal histories.</p>
+            <div class="clinical-dept-pill">
+              <span class="clinical-pulse-dot"></span>
+              <span>PATIENT MASTER REGISTRY &bull; Ophthalmology Longitudinal Records &bull; HIPAA Compliant</span>
+            </div>
+            <h1 class="clinical-page-title">Patient Medical Directory</h1>
+            <p class="clinical-page-desc">Master clinical directory for registered patients, longitudinal retinal histories, and systemic risk tracking.</p>
           </div>
-          <button class="btn btn-primary" onclick="alert('Register new patient modal')">+ Add Patient</button>
+          <div class="clinical-header-actions">
+            <button class="btn btn-primary" onclick="AppRouter.openRegisterPatientModal()" style="display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; padding: 0.55rem 1.15rem; box-shadow: 0 2px 4px rgba(62, 46, 209, 0.2);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span> Register New Patient</span>
+            </button>
+          </div>
         </div>
 
-        <div class="table-responsive">
-          <table class="clinical-table">
-            <thead>
-              <tr>
-                <th>Patient ID</th>
-                <th>Full Name</th>
-                <th>Age / Gender</th>
-                <th>Underlying History</th>
-                <th>Last Examination</th>
-                <th>Conditions Flagged</th>
-                <th>Record Actions</th>
-              </tr>
-            </thead>
-            <tbody id="patients-table-body"></tbody>
-          </table>
+        <!-- Registry Metric Cards / Priority Counters (From Uiverse.io - Gradient Glow Cards) -->
+        <div class="clinical-kpi-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 1.5rem;">
+          <!-- Card 1: Registered Patients -->
+          <div class="uiverse-patient-glow-card card pat-glow-1">
+            <div class="card__content">
+              <div class="pat-card-header">
+                <span class="pat-card-label">Registered Patients</span>
+                <div class="pat-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+              </div>
+              <div class="patient-kpi-val" id="pat-stat-total">11</div>
+              <div class="pat-card-footer">
+                <span class="pat-badge">Active Cohort</span>
+                <span class="pat-subtext">Clinical directory</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Urgent Priority (<4h SLA) -->
+          <div class="uiverse-patient-glow-card card pat-glow-2">
+            <div class="card__content">
+              <div class="pat-card-header">
+                <span class="pat-card-label">Urgent Priority (&lt;4h SLA)</span>
+                <div class="pat-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+              </div>
+              <div class="patient-kpi-val" id="pat-stat-urgent">4</div>
+              <div class="pat-card-footer">
+                <span class="pat-badge">Immediate Triage</span>
+                <span class="pat-subtext">Vitreoretinal critical</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: High Priority (Same-Day) -->
+          <div class="uiverse-patient-glow-card card pat-glow-3">
+            <div class="card__content">
+              <div class="pat-card-header">
+                <span class="pat-card-label">High Priority (Same-Day)</span>
+                <div class="pat-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+              </div>
+              <div class="patient-kpi-val" id="pat-stat-high">2</div>
+              <div class="pat-card-footer">
+                <span class="pat-badge">Same-day follow-up</span>
+                <span class="pat-subtext">Elevated pathology</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Routine / Stable -->
+          <div class="uiverse-patient-glow-card card pat-glow-4">
+            <div class="card__content">
+              <div class="pat-card-header">
+                <span class="pat-card-label">Routine / Stable</span>
+                <div class="pat-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+              <div class="patient-kpi-val" id="pat-stat-routine">5</div>
+              <div class="pat-card-footer">
+                <span class="pat-badge">Annual Screening</span>
+                <span class="pat-subtext">Stable baseline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Toolbar Card -->
+        <div class="clinical-toolbar-card">
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+            <div class="uiverse-search-bar" style="flex: 1; min-width: 320px;">
+              <div class="uiverse-search-icon-box">
+                <svg viewBox="0 0 20 20" aria-hidden="true" class="uiverse-search-svg">
+                  <path d="M16.72 17.78a.75.75 0 1 0 1.06-1.06l-1.06 1.06ZM9 14.5A5.5 5.5 0 0 1 3.5 9H2a7 7 0 0 0 7 7v-1.5ZM3.5 9A5.5 5.5 0 0 1 9 3.5V2a7 7 0 0 0-7 7h1.5ZM9 3.5A5.5 5.5 0 0 1 14.5 9H16a7 7 0 0 0-7-7v1.5Zm3.89 10.45 3.83 3.83 1.06-1.06-3.83-3.83-1.06 1.06ZM14.5 9a5.48 5.48 0 0 1-1.61 3.89l1.06 1.06A6.98 6.98 0 0 0 16 9h-1.5Zm-1.61 3.89A5.48 5.48 0 0 1 9 14.5V16a6.98 6.98 0 0 0 4.95-2.05l-1.06-1.06Z"></path>
+                </svg>
+              </div>
+              <input type="text" id="patient-search-input" class="uiverse-search-input" placeholder="Search patient by name, ID (e.g. PT-00101), medical history, or condition..." oninput="AppRouter.filterPatientsTable()">
+              <button type="button" class="uiverse-search-btn" onclick="AppRouter.filterPatientsTable()">Search</button>
+            </div>
+            
+            <!-- Priority Filter Chips -->
+            <div class="triage-tab-bar" id="patient-priority-filter-tabs">
+              <button class="triage-tab active" data-patient-filter="all" onclick="AppRouter.setPatientPriorityFilter('all')">All Patients (<span id="pat-cnt-all">11</span>)</button>
+              <button class="triage-tab" data-patient-filter="urgent" onclick="AppRouter.setPatientPriorityFilter('urgent')">Urgent Priority (<span id="pat-cnt-urgent">4</span>)</button>
+              <button class="triage-tab" data-patient-filter="high" onclick="AppRouter.setPatientPriorityFilter('high')">High Priority (<span id="pat-cnt-high">2</span>)</button>
+              <button class="triage-tab" data-patient-filter="routine" onclick="AppRouter.setPatientPriorityFilter('routine')">Routine / Stable (<span id="pat-cnt-routine">5</span>)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modern Patient Table Card -->
+        <div class="card" style="margin-bottom: 2rem; padding: 0; overflow: hidden; border: 1px solid var(--surface-border);">
+          <div class="table-responsive">
+            <table class="table-clinical-modern">
+              <thead>
+                <tr>
+                  <th style="width: 120px;">Patient ID</th>
+                  <th style="min-width: 190px;">Full Name &amp; Contact</th>
+                  <th style="width: 120px;">Demographics</th>
+                  <th style="width: 130px;">Priority SLA</th>
+                  <th style="min-width: 220px;">Underlying Medical History</th>
+                  <th style="width: 130px;">Last Exam</th>
+                  <th style="min-width: 180px;">Conditions Flagged</th>
+                  <th style="text-align: right; width: 170px;">Record Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patients-table-body"></tbody>
+            </table>
+          </div>
         </div>
       </main>
 
@@ -1026,6 +2257,205 @@
         </div>
       </main>
 
+      <!-- =========================================================
+           VIEW: MODEL PERFORMANCE / AI TRANSPARENCY
+      ========================================================== -->
+      <main id="view-model-performance" class="app-view-page page-container" style="display: none;">
+        <div class="flex items-center justify-between" style="margin-bottom: 2rem;">
+          <div>
+            <h1 style="font-size: 1.85rem; margin-bottom: 0.25rem;">AI Model Performance & Transparency</h1>
+            <p class="text-sm text-muted">Auditable multi-label evaluation metrics on held-out patient-level test set (ODIR-5K).</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="badge badge-reviewed">Model Status: Locked</span>
+            <span class="badge badge-info">Zero Leakage Partition</span>
+          </div>
+        </div>
+
+        <!-- Metric Badges Grid -->
+        <div class="analytics-kpi-grid" style="margin-bottom: 2rem;">
+          <div class="card kpi-card">
+            <div class="text-xs text-muted font-bold">MODEL ARCHITECTURE</div>
+            <div style="font-size: 1.35rem; font-weight: 800; color: var(--brand-royal); margin-top: 0.35rem;">ConvNeXt-Tiny</div>
+            <div class="text-xs text-muted" style="margin-top: 0.2rem;">ImageNet-1K Pretrained</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="text-xs text-muted font-bold">HELD-OUT TEST SUPPORT</div>
+            <div style="font-size: 1.6rem; font-weight: 800; color: var(--brand-deep); margin-top: 0.35rem;">200 Patients</div>
+            <div class="text-xs text-muted" style="margin-top: 0.2rem;">Strict Patient Partitioning</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="text-xs text-muted font-bold">MACRO ROC-AUC</div>
+            <div style="font-size: 1.6rem; font-weight: 800; color: #059669; margin-top: 0.35rem;">88.22%</div>
+            <div class="text-xs text-muted" style="margin-top: 0.2rem;">Micro ROC-AUC: 88.84%</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="text-xs text-muted font-bold">MACRO F1-SCORE</div>
+            <div style="font-size: 1.6rem; font-weight: 800; color: var(--brand-royal); margin-top: 0.35rem;">59.76%</div>
+            <div class="text-xs text-muted" style="margin-top: 0.2rem;">Micro F1: 58.46%</div>
+          </div>
+        </div>
+
+        <!-- Class Performance Table -->
+        <div class="card" style="margin-bottom: 2rem;">
+          <div class="flex items-center justify-between" style="margin-bottom: 1.25rem;">
+            <div>
+              <h3 style="font-size: 1.15rem;">Class-Specific Diagnostic Metrics</h3>
+              <p class="text-xs text-muted">Evaluated with validation-calibrated decision thresholds on independent held-out patient images.</p>
+            </div>
+            <span class="badge badge-info">Multi-Label Sigmoid</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Disease Category</th>
+                  <th>Decision Threshold</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>ROC-AUC</th>
+                  <th>PR-AUC</th>
+                  <th>Test Support</th>
+                </tr>
+              </thead>
+              <tbody id="model-perf-tbody">
+                <tr>
+                  <td><strong>Normal</strong></td>
+                  <td><span class="badge badge-info">0.58</span></td>
+                  <td>35.64%</td>
+                  <td>80.00%</td>
+                  <td><strong>49.32%</strong></td>
+                  <td>79.28%</td>
+                  <td>55.77%</td>
+                  <td>45</td>
+                </tr>
+                <tr>
+                  <td><strong>Diabetes</strong></td>
+                  <td><span class="badge badge-info">0.62</span></td>
+                  <td>45.71%</td>
+                  <td>71.11%</td>
+                  <td><strong>55.65%</strong></td>
+                  <td>82.37%</td>
+                  <td>64.15%</td>
+                  <td>45</td>
+                </tr>
+                <tr>
+                  <td><strong>Glaucoma</strong></td>
+                  <td><span class="badge badge-info">0.54</span></td>
+                  <td>56.82%</td>
+                  <td>83.33%</td>
+                  <td><strong>67.57%</strong></td>
+                  <td>94.86%</td>
+                  <td>75.29%</td>
+                  <td>30</td>
+                </tr>
+                <tr>
+                  <td><strong>Cataract</strong></td>
+                  <td><span class="badge badge-info">0.58</span></td>
+                  <td>85.19%</td>
+                  <td>76.67%</td>
+                  <td><strong>80.70%</strong></td>
+                  <td>96.25%</td>
+                  <td>88.90%</td>
+                  <td>30</td>
+                </tr>
+                <tr>
+                  <td><strong>AMD</strong></td>
+                  <td><span class="badge badge-info">0.74</span></td>
+                  <td>73.91%</td>
+                  <td>56.67%</td>
+                  <td><strong>64.15%</strong></td>
+                  <td>91.02%</td>
+                  <td>74.12%</td>
+                  <td>30</td>
+                </tr>
+                <tr>
+                  <td><strong>Hypertension</strong></td>
+                  <td><span class="badge badge-info">0.60</span></td>
+                  <td>50.00%</td>
+                  <td>35.00%</td>
+                  <td><strong>41.18%</strong></td>
+                  <td>85.56%</td>
+                  <td>50.26%</td>
+                  <td>20</td>
+                </tr>
+                <tr style="background: #F8FAFC; font-weight: 700;">
+                  <td>Macro Average</td>
+                  <td>—</td>
+                  <td>57.88%</td>
+                  <td>67.13%</td>
+                  <td>59.76%</td>
+                  <td>88.22%</td>
+                  <td>68.08%</td>
+                  <td>200</td>
+                </tr>
+                <tr style="background: #F8FAFC; font-weight: 700;">
+                  <td>Micro Average</td>
+                  <td>—</td>
+                  <td>50.18%</td>
+                  <td>70.00%</td>
+                  <td>58.46%</td>
+                  <td>88.84%</td>
+                  <td>68.95%</td>
+                  <td>200</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Evaluation Curves Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+          <div class="card">
+            <h4 style="font-size: 1rem; margin-bottom: 1rem;">Multi-Class ROC Curves (Held-Out Test Set)</h4>
+            <img src="/outputs/curves/test_roc_curves.png" alt="Test ROC Curves" style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--surface-border);">
+            <div class="text-xs text-muted" style="margin-top: 0.5rem;">Macro ROC-AUC: 0.8822. Glaucoma (0.9486) and Cataract (0.9625) demonstrate outstanding area under ROC curve.</div>
+          </div>
+          <div class="card">
+            <h4 style="font-size: 1rem; margin-bottom: 1rem;">Precision-Recall Curves (Class-Imbalance Aware)</h4>
+            <img src="/outputs/curves/test_pr_curves.png" alt="Test PR Curves" style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--surface-border);">
+            <div class="text-xs text-muted" style="margin-top: 0.5rem;">Macro PR-AUC: 0.6808. Evaluated with Asymmetric Loss (ASL, gamma_neg=4.0) to address class imbalance.</div>
+          </div>
+        </div>
+
+        <!-- Confusion Matrices 6-Grid -->
+        <div class="card" style="margin-bottom: 2rem;">
+          <div class="flex items-center justify-between" style="margin-bottom: 1rem;">
+            <div>
+              <h3 style="font-size: 1.15rem;">Independent Binary Confusion Matrices (Multi-Label)</h3>
+              <p class="text-xs text-muted">Because fundus images can feature multiple co-occurring pathologies, each class maintains its own binary evaluation matrix.</p>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+            <div class="card" style="padding: 0.75rem; text-align: center;">
+              <div class="text-xs font-bold" style="margin-bottom: 0.35rem;">Normal (Thresh: 0.58)</div>
+              <img src="/outputs/confusion_matrices/cm_normal.png" alt="Normal CM" style="width: 100%; border-radius: var(--radius-sm);">
+            </div>
+            <div class="card" style="padding: 0.75rem; text-align: center;">
+              <div class="text-xs font-bold" style="margin-bottom: 0.35rem;">Diabetes (Thresh: 0.62)</div>
+              <img src="/outputs/confusion_matrices/cm_diabetes.png" alt="Diabetes CM" style="width: 100%; border-radius: var(--radius-sm);">
+            </div>
+            <div class="card" style="padding: 0.75rem; text-align: center;">
+              <div class="text-xs font-bold" style="margin-bottom: 0.35rem;">Glaucoma (Thresh: 0.54)</div>
+              <img src="/outputs/confusion_matrices/cm_glaucoma.png" alt="Glaucoma CM" style="width: 100%; border-radius: var(--radius-sm);">
+            </div>
+            <div class="card" style="padding: 0.75rem; text-align: center;">
+              <div class="text-xs font-bold" style="margin-bottom: 0.35rem;">Cataract (Thresh: 0.58)</div>
+              <img src="/outputs/confusion_matrices/cm_cataract.png" alt="Cataract CM" style="width: 100%; border-radius: var(--radius-sm);">
+            </div>
+            <div class="card" style="padding: 0.75rem; text-align: center;">
+              <div class="text-xs font-bold" style="margin-bottom: 0.35rem;">AMD (Thresh: 0.74)</div>
+              <img src="/outputs/confusion_matrices/cm_amd.png" alt="AMD CM" style="width: 100%; border-radius: var(--radius-sm);">
+            </div>
+            <div class="card" style="padding: 0.75rem; text-align: center;">
+              <div class="text-xs font-bold" style="margin-bottom: 0.35rem;">Hypertension (Thresh: 0.60)</div>
+              <img src="/outputs/confusion_matrices/cm_hypertension.png" alt="Hypertension CM" style="width: 100%; border-radius: var(--radius-sm);">
+            </div>
+          </div>
+        </div>
+      </main>
 
       <!-- =========================================================
            VIEW 11: HEALTH TRENDS (LONGITUDINAL)
@@ -1034,13 +2464,16 @@
         <div class="flex items-center justify-between" style="margin-bottom: 2rem;">
           <div>
             <h1 style="font-size: 1.85rem; margin-bottom: 0.25rem;">Longitudinal Screening Trends</h1>
-            <p class="text-sm text-muted">Tracking individual patient diagnostic scores across historical examinations.</p>
+            <p class="text-sm text-muted">Tracking individual patient diagnostic scores across historical examinations in Neon Cloud.</p>
           </div>
-          <div class="flex gap-2">
-            <select class="form-control" style="width: auto;">
-              <option>Eleanor Vance (PT-00124)</option>
-              <option>Arthur Pendelton (PT-00109)</option>
-              <option>Margaret Shaw (PT-00115)</option>
+          <div class="flex gap-2 items-center">
+            <label class="text-xs text-muted" style="font-weight: 600;">Select Patient:</label>
+            <select id="trends-patient-select" class="form-control" style="width: auto; min-width: 260px;" onchange="AppRouter.loadPatientHealthTrends(this.value)">
+              <option value="PT-00101">Eleanor Vance (PT-00101) — Diabetic Retinopathy</option>
+              <option value="PT-00102">Arthur Pendelton (PT-00102) — Glaucoma Suspicion</option>
+              <option value="PT-00103">Margaret Shaw (PT-00103) — Hypertensive Retinopathy</option>
+              <option value="PT-00105">Clara Hughes (PT-00105) — AMD (Macular Degeneration)</option>
+              <option value="PT-00106">Jameson Rivera (PT-00106) — Normal Physiological</option>
             </select>
           </div>
         </div>
@@ -1048,134 +2481,52 @@
         <div class="card" style="margin-bottom: 2rem;">
           <div class="flex items-center justify-between" style="margin-bottom: 1.5rem;">
             <div>
-              <h3 style="font-size: 1.2rem;">Diabetic Retinopathy — Screening Score Progression</h3>
-              <p class="text-xs text-muted">Historical model confidence score trend across 4 quarterly examinations</p>
+              <h3 id="trends-condition-title" style="font-size: 1.2rem;">Diabetic Retinopathy — Screening Score Progression</h3>
+              <p id="trends-condition-subtitle" class="text-xs text-muted">Historical model confidence score trend across 4 quarterly examinations</p>
             </div>
-            <span class="badge badge-danger">Attention: Upward Severity Trend</span>
+            <span id="trends-condition-badge" class="badge badge-danger">Attention: Upward Severity Trend</span>
           </div>
 
           <div id="health-trend-chart" style="height: 240px; margin-bottom: 1.5rem;"></div>
 
-          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; border-top: 1px solid var(--surface-border); padding-top: 1.5rem;">
+          <div id="trends-quarters-container" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; border-top: 1px solid var(--surface-border); padding-top: 1.5rem;">
             <div class="card" style="padding: 1rem; background: #F8FAFC;">
-              <div class="text-xs text-muted">JUNE 2026</div>
+              <div class="text-xs text-muted">Q1 2026</div>
               <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-title);">61%</div>
-              <div class="text-xs" style="color: #F59E0B;">Mild Non-Proliferative</div>
+              <div class="text-xs" style="color: #F59E0B;">Mild NPDR</div>
+              <div class="text-xs text-muted" style="margin-top: 4px;">Microaneurysms detected in temporal macula.</div>
             </div>
             <div class="card" style="padding: 1rem; background: #F8FAFC;">
-              <div class="text-xs text-muted">JULY 2026</div>
+              <div class="text-xs text-muted">Q2 2026</div>
               <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-title);">68%</div>
-              <div class="text-xs" style="color: #EA580C;">Moderate Non-Proliferative</div>
+              <div class="text-xs" style="color: #EA580C;">Moderate NPDR</div>
+              <div class="text-xs text-muted" style="margin-top: 4px;">Dot hemorrhages in 2 quadrants.</div>
             </div>
             <div class="card" style="padding: 1rem; background: #F8FAFC;">
-              <div class="text-xs text-muted">AUGUST 2026</div>
+              <div class="text-xs text-muted">Q3 2026</div>
               <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-title);">79%</div>
-              <div class="text-xs" style="color: #DC2626;">Moderate with Macular Edema</div>
+              <div class="text-xs" style="color: #DC2626;">Severe NPDR</div>
+              <div class="text-xs text-muted" style="margin-top: 4px;">Venous beading, lipid exudation.</div>
             </div>
             <div class="card" style="padding: 1rem; background: #FEF2F2; border-color: #FECACA;">
-              <div class="text-xs text-muted">SEPTEMBER 2026</div>
-              <div style="font-size: 1.25rem; font-weight: 800; color: #991B1B;">93%</div>
-              <div class="text-xs font-semibold" style="color: #991B1B;">Severe NPDR Confirmed</div>
+              <div class="text-xs text-muted">Q4 2026</div>
+              <div style="font-size: 1.25rem; font-weight: 800; color: #991B1B;">94%</div>
+              <div class="text-xs font-semibold" style="color: #991B1B;">High-Risk NPDR</div>
+              <div class="text-xs text-muted" style="margin-top: 4px;">Urgent referral to Vitreoretinal clinic.</div>
             </div>
           </div>
         </div>
       </main>
+
 
 
       <!-- =========================================================
-           VIEW 12: EYE EXPLORER (EDUCATIONAL ANATOMY)
+           VIEW 12: EYE EXPLORER (iExplorer — Signature Feature)
       ========================================================== -->
-      <main id="view-eye-explorer" class="app-view-page page-container" style="display: none;">
-        <div class="flex items-center justify-between" style="margin-bottom: 2rem;">
-          <div>
-            <h1 style="font-size: 1.85rem; margin-bottom: 0.25rem;">Interactive Retinal Explorer</h1>
-            <p class="text-sm text-muted">Explore posterior eye structures and review educational clinical criteria for the 5 target conditions.</p>
-          </div>
-          <span class="badge badge-info">Educational Reference</span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; margin-bottom: 2.5rem;">
-          <!-- Interactive Eye Diagram -->
-          <div class="eye-diagram-container">
-            <div style="position: relative; width: 340px; height: 340px; border-radius: 50%; overflow: hidden; border: 3px solid rgba(56, 189, 248, 0.5); box-shadow: 0 0 35px rgba(2, 132, 199, 0.4);">
-              <img src="assets/samples/sample_normal.png" alt="Retinal Anatomy" style="width: 100%; height: 100%; object-fit: cover;">
-              
-              <!-- Clickable Hotspots -->
-              <div class="hotspot" data-spot="optic-disc" style="top: 46%; left: 32%;" title="Optic Nerve Head">
-                <span style="font-size: 10px; font-weight: 800; color: #0284C7;">1</span>
-              </div>
-              <div class="hotspot" data-spot="macula" style="top: 50%; left: 62%;" title="Macula Lutea">
-                <span style="font-size: 10px; font-weight: 800; color: #0284C7;">2</span>
-              </div>
-              <div class="hotspot" data-spot="superior-arcade" style="top: 26%; left: 48%;" title="Superior Vascular Arcade">
-                <span style="font-size: 10px; font-weight: 800; color: #0284C7;">3</span>
-              </div>
-              <div class="hotspot" data-spot="inferior-arcade" style="top: 72%; left: 48%;" title="Inferior Vascular Arcade">
-                <span style="font-size: 10px; font-weight: 800; color: #0284C7;">4</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hotspot Info Details Panel -->
-          <div class="card flex flex-col justify-between">
-            <div id="explorer-info-card">
-              <span class="hero-tag" style="margin-bottom: 0.5rem;">Selected Retinal Structure</span>
-              <h3 id="explorer-spot-title" style="font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--brand-deep);">Optic Nerve Head (Optic Disc)</h3>
-              <p id="explorer-spot-summary" class="text-sm text-body" style="line-height: 1.6; margin-bottom: 1rem;">
-                The exit point for retinal ganglion cell axons leaving the eye to transmit visual information to the occipital cortex.
-              </p>
-              <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1rem;">
-                <div class="text-xs font-bold text-title" style="margin-bottom: 0.25rem;">Associated Clinical Pathologies:</div>
-                <div id="explorer-spot-details" class="text-xs text-muted">Glaucomatous cupping, disc pallor, neuroretinal rim thinning, and papilledema.</div>
-              </div>
-              <div style="background: var(--brand-light-blue); border: 1px solid var(--brand-border-blue); border-radius: var(--radius-md); padding: 1rem;">
-                <div class="text-xs font-bold text-brand" style="margin-bottom: 0.25rem;">Screening Relevance:</div>
-                <div id="explorer-spot-relevance" class="text-xs text-muted">Primary diagnostic site for Glaucoma screening (CDR estimation).</div>
-              </div>
-            </div>
-            <div class="text-xs text-muted" style="margin-top: 1rem;">Click any pulsating marker (1-4) on the fundus photograph to explore anatomical details.</div>
-          </div>
-        </div>
-
-        <!-- 5 Condition Reference Cards -->
-        <h2 style="font-size: 1.4rem; margin-bottom: 1.25rem;">Supported Retinal Conditions</h2>
-        <div class="condition-cards-grid">
-          <div class="card">
-            <span class="badge badge-danger" style="margin-bottom: 0.75rem;">Category D</span>
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Diabetic Retinopathy</h3>
-            <p class="text-xs text-muted" style="line-height: 1.5; margin-bottom: 1rem;">Microvascular retinal damage caused by prolonged hyperglycemia. Characterized by microaneurysms, hemorrhages, exudates, and neovascularization.</p>
-            <div class="text-xs font-semibold text-brand">AI Targets: Microaneurysms, blot hemorrhages</div>
-          </div>
-
-          <div class="card">
-            <span class="badge badge-warning" style="margin-bottom: 0.75rem;">Category G</span>
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Glaucoma</h3>
-            <p class="text-xs text-muted" style="line-height: 1.5; margin-bottom: 1rem;">Optic neuropathy causing progressive peripheral visual field loss, frequently linked to elevated intraocular pressure and increased cup-to-disc ratio.</p>
-            <div class="text-xs font-semibold text-brand">AI Targets: Optic disc excavation, CDR > 0.6</div>
-          </div>
-
-          <div class="card">
-            <span class="badge badge-info" style="margin-bottom: 0.75rem;">Category C</span>
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Cataract</h3>
-            <p class="text-xs text-muted" style="line-height: 1.5; margin-bottom: 1rem;">Progressive clouding or opacification of the crystalline crystalline lens causing generalized blurring and reduced fundus visualization.</p>
-            <div class="text-xs font-semibold text-brand">AI Targets: Media opacity, loss of vessel detail</div>
-          </div>
-
-          <div class="card">
-            <span class="badge" style="background: #FCE7F3; color: #9D174D; border: 1px solid #FBCFE8; margin-bottom: 0.75rem;">Category A</span>
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">AMD (Macular Degeneration)</h3>
-            <p class="text-xs text-muted" style="line-height: 1.5; margin-bottom: 1rem;">Degenerative macular condition affecting central high-acuity vision, marked by drusen deposition, RPE atrophy, or choroidal neovascularization.</p>
-            <div class="text-xs font-semibold text-brand">AI Targets: Macular drusen, geographic atrophy</div>
-          </div>
-
-          <div class="card">
-            <span class="badge" style="background: #ECFEFF; color: #155E75; border: 1px solid #A5F3FC; margin-bottom: 0.75rem;">Category H</span>
-            <h3 style="font-size: 1.1rem; margin-bottom: 0.35rem;">Hypertensive Retinopathy</h3>
-            <p class="text-xs text-muted" style="line-height: 1.5; margin-bottom: 1rem;">Retinal vascular changes secondary to chronic arterial hypertension, including arteriolar attenuation, copper-wiring, and AV crossing nicking.</p>
-            <div class="text-xs font-semibold text-brand">AI Targets: Focal arteriolar narrowing, AV nicking</div>
-          </div>
-        </div>
+      <!-- The iExplorer JS fully populates this container dynamically -->
+      <main id="view-eye-explorer" class="app-view-page" style="display: none; padding: 0; overflow: hidden; background: #05080F;">
       </main>
+
 
 
       <!-- =========================================================
@@ -1225,9 +2576,9 @@
             <div>
               <div class="stat-title">Database Records</div>
               <div class="stat-value">1,328</div>
-              <div class="stat-badge-trend" style="background: #EFF6FF; color: #2563EB;">Curated ODIR cases</div>
+              <div class="stat-badge-trend" style="background: #ECEAFA; color: #3E2ED1;">Curated ODIR cases</div>
             </div>
-            <div class="stat-icon-wrapper" style="background: #EFF6FF; color: #2563EB;">
+            <div class="stat-icon-wrapper" style="background: #ECEAFA; color: #3E2ED1;">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
             </div>
           </div>
@@ -1250,14 +2601,14 @@
               <tbody>
                 <tr>
                   <td>2026-09-21 11:42</td>
-                  <td>Dr. Sarah Jenkins</td>
+                  <td>Dr. Shreya Deshmukh</td>
                   <td>Executed AI Screening</td>
                   <td>SCR-00128 (PT-00124)</td>
                   <td><span class="badge badge-normal">Authorized</span></td>
                 </tr>
                 <tr>
                   <td>2026-09-21 10:15</td>
-                  <td>Dr. Sarah Jenkins</td>
+                  <td>Dr. Shreya Deshmukh</td>
                   <td>Signed Clinical Diagnostic Report</td>
                   <td>SCR-00127 (PT-00109)</td>
                   <td><span class="badge badge-normal">Authorized</span></td>
@@ -1302,8 +2653,8 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Dr. Sarah Jenkins, MD</strong></td>
-                <td>s.jenkins@occulus-hospital.org</td>
+                <td><strong>Dr. Shreya Deshmukh, MD</strong></td>
+                <td>s.deshmukh@occulus-hospital.org</td>
                 <td><span class="badge badge-info">Ophthalmologist</span></td>
                 <td>Vitreoretinal Diagnostics</td>
                 <td><span class="badge badge-normal">Active</span></td>
@@ -1345,8 +2696,8 @@
 
         <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
           <div class="card text-center">
-            <div class="user-avatar" style="width: 80px; height: 80px; font-size: 2rem; margin: 0 auto 1rem;">SJ</div>
-            <h3 class="current-user-name" style="font-size: 1.25rem;">Dr. Sarah Jenkins, MD</h3>
+            <div class="user-avatar" style="width: 80px; height: 80px; font-size: 2rem; margin: 0 auto 1rem;">SD</div>
+            <h3 class="current-user-name" style="font-size: 1.25rem;">Dr. Shreya Deshmukh, MD</h3>
             <p class="text-xs text-muted current-user-role" style="margin-bottom: 1.25rem;">Attending Ophthalmologist</p>
             <div class="badge badge-acceptable" style="margin-bottom: 1.5rem;">Verified Clinical Staff</div>
             <div style="text-align: left; border-top: 1px solid var(--surface-border); padding-top: 1rem;" class="text-xs">
@@ -1396,40 +2747,313 @@
 
 
   <!-- =========================================================
-       PATIENT DETAILS MODAL DIALOG
+       REGISTER PATIENT MODAL DIALOG
   ========================================================== -->
-  <div id="patient-detail-modal" class="modal-overlay">
-    <div class="modal-card">
+  <div id="modal-register-patient" class="modal-overlay">
+    <div class="modal-card" style="max-width: 540px;">
       <div class="flex items-center justify-between" style="border-bottom: 1px solid var(--surface-border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
         <div>
-          <h3 id="modal-pat-name" style="font-size: 1.3rem;">Patient Details</h3>
-          <div id="modal-pat-id" class="text-xs text-brand font-semibold">PT-00124</div>
+          <h3 style="font-size: 1.3rem; margin: 0; font-weight: 800; color: var(--brand-deep);">Register New Patient</h3>
+          <div class="text-xs text-muted" style="margin-top: 0.2rem;">Create electronic health record for retinal screening</div>
         </div>
-        <button class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('patient-detail-modal')">✕</button>
+        <button class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('modal-register-patient')" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
 
-      <div style="margin-bottom: 1.5rem;">
-        <div class="text-xs text-muted">DEMOGRAPHICS</div>
-        <div id="modal-pat-age-gender" style="font-weight: 700; margin-bottom: 0.75rem;">62 years • Female</div>
-        <div class="text-xs text-muted">PHONE / CONTACT</div>
-        <div id="modal-pat-phone" style="font-weight: 600; margin-bottom: 0.75rem;">+1 (555) 234-5678</div>
-        <div class="text-xs text-muted">DIAGNOSED MEDICAL CONDITIONS</div>
-        <div id="modal-pat-history" class="text-sm">Type 2 Diabetes (12 yrs), Systemic Hypertension</div>
-      </div>
+      <form id="form-register-patient" onsubmit="AppRouter.submitRegisterPatient(event)">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Full Name <span style="color: #DC2626;">*</span></label>
+          <input type="text" id="reg-pat-name" class="form-control" placeholder="e.g. Johnathan Doe" required>
+        </div>
 
-      <div class="flex justify-between" style="border-top: 1px solid var(--surface-border); padding-top: 1.25rem;">
-        <button class="btn btn-secondary btn-sm" onclick="AppRouter.navigate('health-trends'); AppRouter.closeModal('patient-detail-modal');">View Health Trends</button>
-        <button class="btn btn-primary btn-sm" onclick="AppRouter.navigate('new-screening'); AppRouter.closeModal('patient-detail-modal');">+ Screen Patient Now</button>
-      </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Age (Years) <span style="color: #DC2626;">*</span></label>
+            <input type="number" id="reg-pat-age" class="form-control" placeholder="e.g. 58" min="1" max="120" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender <span style="color: #DC2626;">*</span></label>
+            <select id="reg-pat-gender" class="form-control" required>
+              <option value="Female">Female</option>
+              <option value="Male" selected>Male</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Phone / Contact</label>
+          <input type="text" id="reg-pat-phone" class="form-control" placeholder="e.g. +1 (555) 789-0123">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Prior Diagnosed Medical Conditions</label>
+          <textarea id="reg-pat-history" class="form-control" rows="2" placeholder="e.g. Type 2 Diabetes (8 yrs), Chronic Hypertension, Family history of Glaucoma..."></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Clinical Notes / Indications</label>
+          <input type="text" id="reg-pat-notes" class="form-control" placeholder="e.g. Referred by endocrinologist for annual fundus screening">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label class="form-label">Triage Priority SLA</label>
+          <select id="reg-pat-priority" class="form-control">
+            <option value="Urgent (<4h SLA)">Urgent Priority (&lt;4h Turnaround SLA)</option>
+            <option value="High (Same-Day)">High Priority (Same-Day Review)</option>
+            <option value="Routine" selected>Routine Screening (24-48h)</option>
+          </select>
+        </div>
+
+        <div class="flex justify-between items-center" style="border-top: 1px solid var(--surface-border); padding-top: 1.25rem;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('modal-register-patient')">Cancel</button>
+          <button type="submit" id="btn-reg-patient-submit" class="btn btn-primary btn-sm flex items-center gap-2">
+            <span>Register &amp; Save Patient</span>
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
 
-  <!-- Scripts -->
-  <script src="js/data.js"></script>
-  <script src="js/gradcam.js"></script>
-  <script src="js/charts.js"></script>
-  <script src="js/screening.js"></script>
-  <script src="js/app.js"></script>
+  <!-- =========================================================
+       PATIENT DETAILS MODAL DIALOG (CLINICAL REDESIGN)
+  ========================================================== -->
+  <div id="patient-detail-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 620px; padding: 2rem;">
+      <div class="flex items-center justify-between" style="border-bottom: 1px solid var(--surface-border); padding-bottom: 1.25rem; margin-bottom: 1.25rem;">
+        <div style="display: flex; align-items: center; gap: 0.85rem;">
+          <div class="patient-avatar-circle" id="modal-pat-avatar" style="width: 44px; height: 44px; font-size: 1rem;">PT</div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <h3 id="modal-pat-name" style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0;">Patient Details</h3>
+              <span id="modal-pat-priority"><span class="sla-badge sla-routine">Routine</span></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 2px;">
+              <span id="modal-pat-id" class="id-monospace" style="color: #3E2ED1; font-weight: 700; font-size: 0.8rem;">PT-00124</span>
+              <span class="text-muted" style="font-size: 0.75rem;">&bull;</span>
+              <span id="modal-pat-age-gender" class="text-xs text-muted font-medium">62 years &bull; Female</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('patient-detail-modal')" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <!-- Contact & History Summary Strip -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 1rem;">
+          <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 8px; padding: 0.75rem 0.9rem;">
+            <div class="text-xxs text-muted" style="text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-bottom: 2px;">Contact Phone</div>
+            <div id="modal-pat-phone" style="font-weight: 600; font-size: 0.85rem; color: #1E293B;">+1 (555) 234-5678</div>
+          </div>
+          <div style="background: #F8FAFC; border: 1px solid var(--surface-border); border-radius: 8px; padding: 0.75rem 0.9rem;">
+            <div class="text-xxs text-muted" style="text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin-bottom: 2px;">Master Registry Status</div>
+            <div style="font-weight: 600; font-size: 0.85rem; color: #059669; display: flex; align-items: center; gap: 4px;">
+              <span class="sla-dot sla-routine"></span> Verified Active Patient
+            </div>
+          </div>
+        </div>
+
+        <!-- Underlying Medical History -->
+        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1.25rem;">
+          <div class="text-xxs font-bold" style="color: #166534; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px;">Diagnosed Systemic &amp; Ocular History</div>
+          <div id="modal-pat-history" class="text-xs" style="color: #15803D; font-weight: 600; line-height: 1.5;">Type 2 Diabetes (12 yrs), Systemic Hypertension</div>
+        </div>
+
+        <!-- Historical Examinations Header -->
+        <div class="flex items-center justify-between" style="margin-bottom: 0.5rem;">
+          <div class="text-xs font-bold text-slate-800" style="letter-spacing: 0.02em;">HISTORICAL RETINAL SCREENINGS</div>
+          <span class="text-xxs text-muted">Chronological order</span>
+        </div>
+        <div id="patient-modal-history-list" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem;"></div>
+      </div>
+
+      <div class="flex justify-between items-center" style="border-top: 1px solid var(--surface-border); padding-top: 1rem;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="AppRouter.closeModal('patient-detail-modal')">Close</button>
+        <div class="flex gap-2">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="AppRouter.viewPatientTrendsFromModal()" style="display: inline-flex; align-items: center; gap: 4px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            <span>View Health Trends</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="AppRouter.screenPatientFromModal()" style="display: inline-flex; align-items: center; gap: 4px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>+ New Screening</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HOSPITAL SPECIALIST REFERRAL MODAL DIALOG
+  ========================================================== -->
+  <div id="modal-specialist-referral" class="modal-overlay">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="flex items-center justify-between" style="border-bottom: 1px solid var(--surface-border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+        <div>
+          <h3 style="font-size: 1.25rem; margin: 0; font-weight: 800; color: #6154D9;">Dispatch Specialist Referral</h3>
+          <div class="text-xs text-muted" id="referral-modal-case-sub">Case SCR-00124 • Eleanor Vance</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('modal-specialist-referral')" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="form-specialist-referral" onsubmit="ScreeningWorkflow.submitReferral(event)">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Destination Specialty Clinic <span style="color: #DC2626;">*</span></label>
+          <select id="ref-clinic-type" class="form-control" required>
+            <option value="Vitreoretinal Surgery">Vitreoretinal Clinic &amp; Laser Center</option>
+            <option value="Glaucoma & Optic Nerve">Glaucoma Specialty Clinic</option>
+            <option value="Macular OCT & Anti-VEGF">Macular Care &amp; Anti-VEGF Therapy</option>
+            <option value="Cataract & Anterior Segment">Cataract &amp; Anterior Segment</option>
+            <option value="Diabetic Endocrinology">Endocrinology &amp; Systemic Care</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Consulting Specialist</label>
+            <input type="text" id="ref-specialist-name" class="form-control" value="Dr. Shreya Deshmukh, MD">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Referral Urgency</label>
+            <select id="ref-urgency" class="form-control">
+              <option value="Urgent (<2 Weeks)" selected>Urgent (&lt;2 Weeks)</option>
+              <option value="Emergency (<24 Hours)">Emergency (&lt;24 Hours)</option>
+              <option value="Semi-Urgent (1 Month)">Semi-Urgent (1 Month)</option>
+              <option value="Routine Consultation">Routine Consultation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Preferred Appointment Window</label>
+          <input type="date" id="ref-appointment-date" class="form-control">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label class="form-label">Clinical Referral Instructions / Indication</label>
+          <textarea id="ref-notes" class="form-control" rows="2" placeholder="e.g. Prompt macular OCT evaluation and assessment for anti-VEGF intervention. Microvascular leaks noted near superior arcade."></textarea>
+        </div>
+
+        <div class="flex justify-between items-center" style="border-top: 1px solid var(--surface-border); padding-top: 1.25rem;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('modal-specialist-referral')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm flex items-center gap-2">
+            <span>Confirm &amp; Transmit Referral</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       MULTI-DOCTOR CASE REASSIGNMENT & TRIAGE MODAL
+  ========================================================== -->
+    <!-- Case Quick View Modal -->
+  <div id="modal-case-quickview" class="modal-overlay">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="flex items-center justify-between" style="border-bottom: 1px solid var(--surface-border); padding-bottom: 0.85rem; margin-bottom: 1.15rem;">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <h3 style="font-size: 1.15rem; margin: 0; font-weight: 800; color: var(--text-primary);">Clinical Case Quick View</h3>
+          <span class="sla-badge sla-urgent" id="qv-priority-badge" style="font-size: 0.7rem;">Urgent &lt;4h SLA</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('modal-case-quickview')" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 140px 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+        <div style="border-radius: 8px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; height: 140px; border: 1px solid var(--surface-border);">
+          <img id="qv-retinal-img" src="/static/samples/sample_fundus_01.jpg" alt="Retinal Fundus" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/static/samples/sample_fundus_01.jpg'">
+        </div>
+        <div>
+          <div style="font-size: 0.72rem; color: #64748B; font-weight: 600; text-transform: uppercase;">Patient &amp; Screening Details</div>
+          <div style="font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-top: 2px;" id="qv-patient-name">Amit Deshmukh</div>
+          <div style="font-size: 0.78rem; color: #64748B; margin-bottom: 0.65rem;">
+            <span id="qv-patient-id" class="id-monospace">PT-001041</span> &bull; 
+            <span id="qv-case-id" class="id-monospace">OC-1041</span> &bull; 
+            <span id="qv-eye-badge">OS (Left Eye)</span>
+          </div>
+
+          <div style="background: var(--surface-subtle); border-radius: 6px; padding: 0.65rem 0.85rem; border: 1px solid var(--surface-border);">
+            <div style="font-size: 0.7rem; font-weight: 700; color: #64748B; text-transform: uppercase;">AI Primary Diagnostic Finding</div>
+            <div style="font-size: 0.95rem; font-weight: 700; color: #DC2626; margin-top: 2px;" id="qv-findings">Diabetic Retinopathy detected (94.2%)</div>
+            <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">Assigned Specialist: <strong id="qv-assigned-doc" style="color: var(--text-primary);">Dr. Shreya Deshmukh, MD</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--surface-border); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('modal-case-quickview')">Dismiss</button>
+        <button type="button" class="btn btn-primary btn-sm" id="qv-btn-launch-workbench" onclick="ScreeningWorkflow.openReviewWorkbench('OC-1041')">
+          Launch Review Workbench &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-reassign-case" class="modal-overlay">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="flex items-center justify-between" style="border-bottom: 1px solid var(--surface-border); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+        <div>
+          <h3 style="font-size: 1.25rem; margin: 0; font-weight: 800; color: #0F172A;">Clinical Case Assignment</h3>
+          <div class="text-xs text-muted" id="reassign-modal-case-sub">Route case through hospital workflow</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('modal-reassign-case')" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="form-reassign-case" onsubmit="AppRouter.submitCaseAssignment(event)">
+        <input type="hidden" id="reassign-scr-id">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Assign to Attending Ophthalmologist <span style="color: #DC2626;">*</span></label>
+          <select id="reassign-doctor-sel" class="form-control" required>
+            <option value="Dr. Shreya Deshmukh, MD" selected>Dr. Shreya Deshmukh, MD (Vitreoretinal)</option>
+            <option value="Dr. Robert Vance, MD">Dr. Robert Vance, MD (Chief Admin)</option>
+            <option value="Dr. Marcus Reed, MD">Dr. Marcus Reed, MD (Glaucoma)</option>
+            <option value="Dr. Sarah Al-Mansoor, MD">Dr. Sarah Al-Mansoor, MD (Cornea)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label class="form-label">Triage Priority SLA</label>
+          <select id="reassign-priority-sel" class="form-control">
+            <option value="Urgent (<4h SLA)">Urgent Priority (&lt;4h Turnaround SLA)</option>
+            <option value="High (Same-Day)" selected>High Priority (Same-Day Review)</option>
+            <option value="Routine (24-48h)">Routine Clinical Screening (24-48h)</option>
+          </select>
+        </div>
+
+        <div class="flex justify-between items-center" style="border-top: 1px solid var(--surface-border); padding-top: 1.25rem;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="AppRouter.closeModal('modal-reassign-case')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Update Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- 3D Graphics Engine & Controls -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/OrbitControls.js"></script>
+
+  <!-- Core Application Scripts -->
+  <script src="js/data.js?v=20261017_globe_final"></script>
+  <script src="js/gradcam.js?v=20261017_globe_final"></script>
+  <script src="js/charts.js?v=20261017_globe_final"></script>
+  <script src="js/landing_3d_eye.js?v=20261017_globe_final"></script>
+  <script src="js/retinal_bowl_3d.js?v=20261017_globe_final"></script>
+  <script src="js/annotations_studio.js?v=20261017_globe_final"></script>
+  <script src="js/tilt_3d.js?v=20261017_globe_final"></script>
+  <script src="js/screening.js?v=20261017_globe_final"></script>
+  <script src="js/eye_3d_lab.js?v=20261017_globe_final"></script>
+  <script src="js/eye_explorer.js?v=20261017_globe_final"></script>
+  <script src="js/app.js?v=20261017_globe_final"></script>
 </body>
 </html>

@@ -6,18 +6,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 :root {
-  /* Brand Medical Blue Palette */
-  --brand-navy: #0A2540;
-  --brand-deep: #0A3871;
-  --brand-royal: #0D47A1;
-  --brand-primary: #1D4ED8;
-  --brand-blue: #2563EB;
-  --brand-blue-hover: #1E40AF;
-  --brand-sky: #0284C7;
-  --brand-teal: #0EA5E9;
-  --brand-cyan: #38BDF8;
-  --brand-light-blue: #EFF6FF;
-  --brand-border-blue: #BFDBFE;
+  /* Master Theme Color Scale */
+  --color-50: #ECEAFA;
+  --color-100: #C9C4F2;
+  --color-200: #A69FEA;
+  --color-300: #8479E2;
+  --color-400: #6154D9;
+  --color-500: #3E2ED1;
+  --color-600: #3326AB;
+  --color-700: #231A78;
+  --color-800: #1D1560;
+  --color-900: #110D3B;
+  --color-950: #060515;
+
+  /* Brand Theme Mappings */
+  --brand-navy: var(--color-950);
+  --brand-deep: var(--color-800);
+  --brand-royal: var(--color-500);
+  --brand-primary: var(--color-500);
+  --brand-blue: var(--color-500);
+  --brand-blue-hover: var(--color-600);
+  --brand-sky: var(--color-400);
+  --brand-teal: var(--color-300);
+  --brand-cyan: var(--color-200);
+  --brand-light-blue: var(--color-50);
+  --brand-border-blue: var(--color-100);
 
   /* Clinical Neutrals */
   --surface-bg: #F8FAFC;
@@ -27,7 +40,7 @@
   --surface-border-strong: #CBD5E1;
 
   /* Typography Colors */
-  --text-title: #0F172A;
+  --text-title: var(--color-950);
   --text-body: #334155;
   --text-muted: #64748B;
   --text-subtle: #94A3B8;
@@ -46,16 +59,16 @@
   --status-danger-bg: #FEF2F2;
   --status-danger-border: #FECACA;
 
-  --status-info: #2563EB;
-  --status-info-bg: #EFF6FF;
-  --status-info-border: #BFDBFE;
+  --status-info: var(--color-500);
+  --status-info-bg: var(--color-50);
+  --status-info-border: var(--color-100);
 
   /* Elevation Shadows */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 2px 8px -1px rgba(15, 23, 42, 0.05), 0 1px 4px -1px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
-  --shadow-lg: 0 16px 36px -6px rgba(10, 37, 64, 0.09), 0 4px 12px -2px rgba(10, 37, 64, 0.04);
-  --shadow-brand: 0 10px 25px -3px rgba(13, 71, 161, 0.25);
+  --shadow-xs: 0 1px 2px rgba(17, 13, 59, 0.04);
+  --shadow-sm: 0 2px 8px -1px rgba(17, 13, 59, 0.05), 0 1px 4px -1px rgba(17, 13, 59, 0.03);
+  --shadow-md: 0 8px 24px -4px rgba(17, 13, 59, 0.06), 0 2px 8px -2px rgba(17, 13, 59, 0.03);
+  --shadow-lg: 0 16px 36px -6px rgba(17, 13, 59, 0.12), 0 4px 12px -2px rgba(17, 13, 59, 0.05);
+  --shadow-brand: 0 10px 25px -3px rgba(62, 46, 209, 0.28);
 
   /* Geometry & Transition */
   --radius-sm: 6px;

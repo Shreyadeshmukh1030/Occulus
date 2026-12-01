@@ -44,7 +44,7 @@
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(13, 71, 161, 0.25);
+  box-shadow: 0 4px 12px rgba(62, 46, 209, 0.25);
 }
 
 .brand-text-title {
@@ -116,7 +116,7 @@
   background: var(--brand-royal);
   color: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(13, 71, 161, 0.22);
+  box-shadow: 0 4px 14px rgba(62, 46, 209, 0.22);
 }
 .nav-item.active a svg {
   color: #FFFFFF;
@@ -292,13 +292,13 @@
 .btn-primary {
   background: var(--brand-royal);
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(13, 71, 161, 0.22);
+  box-shadow: 0 4px 12px rgba(62, 46, 209, 0.22);
 }
 .btn-primary:hover {
   background: var(--brand-blue-hover);
   color: #FFFFFF;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(13, 71, 161, 0.3);
+  box-shadow: 0 6px 16px rgba(62, 46, 209, 0.3);
 }
 
 .btn-secondary {
@@ -315,7 +315,7 @@
 .btn-teal {
   background: linear-gradient(135deg, var(--brand-sky), var(--brand-teal));
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+  box-shadow: 0 4px 14px rgba(97, 84, 217, 0.28);
 }
 .btn-teal:hover {
   opacity: 0.95;
@@ -452,7 +452,7 @@
 }
 .badge-info {
   background: var(--status-info-bg);
-  color: #1E40AF;
+  color: #3326AB;
   border: 1px solid var(--status-info-border);
 }
 
@@ -619,18 +619,20 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 37, 64, 0.45);
+  background: rgba(17, 13, 59, 0.45);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 .modal-overlay.open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 .modal-card {

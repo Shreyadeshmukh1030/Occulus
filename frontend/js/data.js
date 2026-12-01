@@ -3,16 +3,18 @@
  * Clinical mock database, sample fundus presets, and educational content
  */
 
+window.API_BASE_URL = window.location.port === "8000" ? "" : "http://127.0.0.1:8000";
+
 const RETINA_DATA = {
   // Preset demo users
   currentUser: {
     id: "USR-001",
-    name: "Dr. Sarah Jenkins, MD",
+    name: "Dr. Shreya Deshmukh, MD",
     role: "doctor", // 'doctor' or 'admin'
-    email: "s.jenkins@occulus-hospital.org",
+    email: "s.deshmukh@occulus-hospital.org",
     hospital: "Occulus Eye Institute",
     department: "Vitreoretinal Diagnostics",
-    avatar: "SJ"
+    avatar: "SD"
   },
 
   adminUser: {
@@ -196,7 +198,7 @@ const RETINA_DATA = {
       imagePath: "assets/samples/sample_diabetes.png",
       probabilities: { N: 0.02, D: 0.93, G: 0.14, C: 0.08, A: 0.05, H: 0.18 },
       quality: "Acceptable",
-      reviewer: "Dr. Sarah Jenkins",
+      reviewer: "Dr. Shreya Deshmukh",
       reviewedDate: "2026-09-21 10:15"
     },
     {
@@ -211,7 +213,7 @@ const RETINA_DATA = {
       imagePath: "assets/samples/sample_glaucoma.png",
       probabilities: { N: 0.04, D: 0.11, G: 0.88, C: 0.05, A: 0.06, H: 0.22 },
       quality: "Acceptable",
-      reviewer: "Dr. Sarah Jenkins",
+      reviewer: "Dr. Shreya Deshmukh",
       reviewedDate: "2026-09-20 16:40"
     },
     {
@@ -256,7 +258,7 @@ const RETINA_DATA = {
       imagePath: "assets/samples/sample_normal.png",
       probabilities: { N: 0.96, D: 0.02, G: 0.03, C: 0.01, A: 0.01, H: 0.03 },
       quality: "Acceptable",
-      reviewer: "Dr. Sarah Jenkins",
+      reviewer: "Dr. Shreya Deshmukh",
       reviewedDate: "2026-09-12 11:05"
     }
   ],
